@@ -1,0 +1,17 @@
+{
+  "registry_type": "collector_targets",
+  "description": "Allowlisted targets for scraper collectors. Empty by default so collectors cannot discover-crawl or collect unapproved sources.",
+  "entry_schema": {
+    "target_id": "",
+    "collector_id": "",
+    "url": "",
+    "platform": "",
+    "source_type": "",
+    "enabled": false,
+    "approval_status": "",
+    "storage_profile": "",
+    "robots_required": true,
+    "notes": ""
+  },
+  "items": []
+}

@@ -1,0 +1,26 @@
+{
+  "registry_type": "review_queue",
+  "description": "Queue of scraper snapshots and signal envelopes that require human or approved LLM review before extraction or wiki updates.",
+  "entry_schema": {
+    "review_item_id": "",
+    "source_id": "",
+    "snapshot_id": "",
+    "collector_id": "",
+    "raw_path": "",
+    "source_url": "",
+    "title": "",
+    "detected_at": "",
+    "change_status": "",
+    "storage_profile": "",
+    "review_status": "",
+    "review_reason": "",
+    "priority": "",
+    "policy_flags": [],
+    "llm_allowed": false,
+    "recommended_action": "",
+    "extraction_draft_path": "",
+    "assigned_to": "",
+    "review_notes": ""
+  },
+  "items": []
+}

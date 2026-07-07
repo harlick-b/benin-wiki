@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cactuce.local/benin-gov-wiki/schemas/review-queue.schema.json",
+  "title": "Review Queue",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["registry_type", "description", "entry_schema", "items"],
+  "properties": {
+    "registry_type": { "const": "review_queue" },
+    "description": { "type": "string" },
+    "entry_schema": { "type": "object" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "review_item_id",
+          "source_id",
+          "snapshot_id",
+          "collector_id",
+          "raw_path",
+          "source_url",
+          "detected_at",
+          "change_status",
+          "storage_profile",
+          "review_status",
+          "review_reason",
+          "priority",
+          "policy_flags",
+          "llm_allowed",
+          "recommended_action"
+        ],
+        "properties": {
+          "review_item_id": { "type": "string", "minLength": 1 },
+          "source_id": { "type": "string" },
+          "snapshot_id": { "type": "string" },
+          "collector_id": { "type": "string" },
+          "raw_path": { "type": "string" },
+          "source_url": { "type": "string" },
+          "title": { "type": "string" },
+          "detected_at": { "type": "string" },
+          "change_status": {
+            "type": "string",
+            "enum": ["new_source", "changed", "metadata_only_change", "failed", "blocked"]
+          },
+          "storage_profile": {
+            "type": "string",
+            "enum": ["full_raw_allowed", "metadata_only", "link_or_id_only", "screenshot_internal", "blocked"]
+          },
+          "review_status": {
+            "type": "string",
+            "enum": ["pending", "in_review", "needs_manual_capture", "needs_verification", "drafted", "approved", "rejected", "archived"]
+          },
+          "review_reason": { "type": "string" },
+          "priority": {
+            "type": "string",
+            "enum": ["critical", "high", "medium", "low"]
+          },
+          "policy_flags": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "llm_allowed": { "type": "boolean" },
+          "recommended_action": {
+            "type": "string",
+            "enum": ["archive", "monitor", "verify", "create_opportunity", "prepare_article", "prepare_proposal_note", "ignore"]
+          },
+          "extraction_draft_path": { "type": "string" },
+          "assigned_to": { "type": "string" },
+          "review_notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

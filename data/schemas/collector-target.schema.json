@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cactuce.local/benin-gov-wiki/schemas/collector-target.schema.json",
+  "title": "Collector Target",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["registry_type", "description", "entry_schema", "items"],
+  "properties": {
+    "registry_type": { "const": "collector_targets" },
+    "description": { "type": "string" },
+    "entry_schema": { "type": "object" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "target_id",
+          "collector_id",
+          "url",
+          "platform",
+          "source_type",
+          "enabled",
+          "approval_status",
+          "storage_profile"
+        ],
+        "properties": {
+          "target_id": { "type": "string", "minLength": 1 },
+          "collector_id": { "type": "string", "minLength": 1 },
+          "url": { "type": "string" },
+          "platform": { "type": "string" },
+          "source_type": { "type": "string" },
+          "enabled": { "type": "boolean" },
+          "approval_status": {
+            "type": "string",
+            "enum": ["approved", "manual_only", "disabled", "pending_review"]
+          },
+          "storage_profile": {
+            "type": "string",
+            "enum": ["full_raw_allowed", "metadata_only", "link_or_id_only", "screenshot_internal", "blocked"]
+          },
+          "robots_required": { "type": "boolean" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

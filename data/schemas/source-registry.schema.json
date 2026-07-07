@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cactuce.local/benin-gov-wiki/schemas/source-registry.schema.json",
+  "title": "Source Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["registry_type", "description", "entry_schema", "items"],
+  "properties": {
+    "registry_type": { "const": "source_registry" },
+    "description": { "type": "string" },
+    "entry_schema": { "type": "object" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "source_id",
+          "collector_id",
+          "source_url",
+          "canonical_url",
+          "platform",
+          "source_type",
+          "source_classification",
+          "sensitivity",
+          "verification_status",
+          "public_reuse",
+          "first_seen_at",
+          "last_checked_at",
+          "latest_snapshot_id",
+          "latest_content_sha256",
+          "latest_normalized_text_sha256",
+          "review_status",
+          "snapshots"
+        ],
+        "properties": {
+          "source_id": { "type": "string", "minLength": 1 },
+          "collector_id": { "type": "string", "minLength": 1 },
+          "source_url": { "type": "string" },
+          "canonical_url": { "type": "string" },
+          "platform": { "type": "string" },
+          "source_type": { "type": "string" },
+          "publisher": { "type": "string" },
+          "linked_actor_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "linked_account_id": { "type": "string" },
+          "source_classification": { "type": "string" },
+          "sensitivity": { "type": "string" },
+          "verification_status": { "type": "string" },
+          "public_reuse": { "type": "string" },
+          "first_seen_at": { "type": "string" },
+          "last_checked_at": { "type": "string" },
+          "last_changed_at": { "type": "string" },
+          "latest_snapshot_id": { "type": "string" },
+          "latest_content_sha256": { "type": "string" },
+          "latest_normalized_text_sha256": { "type": "string" },
+          "review_status": {
+            "type": "string",
+            "enum": ["pending", "in_review", "needs_manual_capture", "needs_verification", "drafted", "approved", "rejected", "archived"]
+          },
+          "snapshots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["snapshot_id", "captured_at", "change_status", "raw_path"],
+              "properties": {
+                "snapshot_id": { "type": "string" },
+                "captured_at": { "type": "string" },
+                "change_status": { "type": "string" },
+                "raw_path": { "type": "string" },
+                "content_sha256": { "type": "string" },
+                "normalized_text_sha256": { "type": "string" }
+              }
+            }
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "registry_type": "source_registry",
+  "description": "Scraper-owned source registry. Collectors update snapshot pointers and review status only; they never update compiled wiki pages.",
+  "entry_schema": {
+    "source_id": "",
+    "collector_id": "",
+    "source_url": "",
+    "canonical_url": "",
+    "platform": "",
+    "source_type": "",
+    "publisher": "",
+    "linked_actor_ids": [],
+    "linked_account_id": "",
+    "source_classification": "",
+    "sensitivity": "",
+    "verification_status": "",
+    "public_reuse": "",
+    "first_seen_at": "",
+    "last_checked_at": "",
+    "last_changed_at": "",
+    "latest_snapshot_id": "",
+    "latest_content_sha256": "",
+    "latest_normalized_text_sha256": "",
+    "review_status": "",
+    "snapshots": [],
+    "notes": ""
+  },
+  "items": []
+}

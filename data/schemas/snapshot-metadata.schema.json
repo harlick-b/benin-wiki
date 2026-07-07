@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cactuce.local/benin-gov-wiki/schemas/snapshot-metadata.schema.json",
+  "title": "Snapshot Metadata",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "snapshot_id",
+    "collector_id",
+    "source_id",
+    "source_url",
+    "canonical_url",
+    "platform",
+    "source_type",
+    "captured_at",
+    "capture_method",
+    "storage_profile",
+    "raw_path",
+    "content_sha256",
+    "normalized_text_sha256",
+    "change_status",
+    "source_classification",
+    "sensitivity",
+    "verification_status",
+    "public_reuse",
+    "policy_flags"
+  ],
+  "properties": {
+    "snapshot_id": { "type": "string", "minLength": 1 },
+    "collector_id": { "type": "string", "minLength": 1 },
+    "source_id": { "type": "string", "minLength": 1 },
+    "source_url": { "type": "string" },
+    "canonical_url": { "type": "string" },
+    "platform": {
+      "type": "string",
+      "enum": ["official_web", "website", "procurement", "facebook", "x", "linkedin", "manual", "other"]
+    },
+    "source_type": {
+      "type": "string",
+      "enum": ["official_website", "official_document", "social_post", "manual_capture", "metadata_only", "other"]
+    },
+    "captured_at": { "type": "string" },
+    "capture_method": {
+      "type": "string",
+      "enum": ["http", "approved_api", "manual_capture", "local_file", "metadata_only", "disabled_stub"]
+    },
+    "storage_profile": {
+      "type": "string",
+      "enum": ["full_raw_allowed", "metadata_only", "link_or_id_only", "screenshot_internal", "blocked"]
+    },
+    "raw_path": { "type": "string" },
+    "content_sha256": { "type": "string" },
+    "normalized_text_sha256": { "type": "string" },
+    "change_status": {
+      "type": "string",
+      "enum": ["new_source", "unchanged", "changed", "metadata_only_change", "failed", "blocked"]
+    },
+    "source_classification": {
+      "type": "string",
+      "enum": ["PUBLIC_SOURCE", "EARLY_SIGNAL", "INTERNAL_CONTEXT", "INTERNAL_ANALYSIS", "CONFIDENTIAL_CACTUCE", "RESTRICTED"]
+    },
+    "sensitivity": {
+      "type": "string",
+      "enum": ["PUBLIC", "INTERNAL_ANALYSIS", "CONFIDENTIAL_CACTUCE", "RESTRICTED"]
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": ["pending", "partially_verified", "verified", "outdated", "rejected"]
+    },
+    "public_reuse": {
+      "type": "string",
+      "enum": ["allowed", "allowed_with_review", "forbidden_until_verified", "forbidden_until_publicly_verified", "forbidden_confidential"]
+    },
+    "policy_flags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "llm_allowed": { "type": "boolean" },
+    "http_status": { "type": ["integer", "null"] },
+    "content_type": { "type": "string" },
+    "headers_path": { "type": "string" },
+    "robots_path": { "type": "string" },
+    "previous_snapshot_id": { "type": "string" },
+    "manual_attestation": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "error_code": { "type": "string" },
+    "error_message": { "type": "string" }
+  }
+}
