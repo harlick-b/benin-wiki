@@ -1,0 +1,49 @@
+{
+  "registry_type": "accounts",
+  "description": "Registry for official and semi-official public communication accounts monitored by Benin Gov Wiki.",
+  "entry_schema": {
+    "id": "",
+    "platform": "facebook | x | linkedin | website | other",
+    "url": "",
+    "owner_name": "",
+    "linked_actor_id": "",
+    "account_type": "official_institution | public_official | adviser | agency_leader | partner | press | unknown",
+    "verification_status": "pending | verified | rejected | outdated",
+    "monitoring_priority": "critical | high | medium | low",
+    "source_classification": "",
+    "sensitivity": "",
+    "last_checked": "",
+    "notes": ""
+  },
+  "allowed_values": {
+    "platform": [
+      "facebook",
+      "x",
+      "linkedin",
+      "website",
+      "other"
+    ],
+    "account_type": [
+      "official_institution",
+      "public_official",
+      "adviser",
+      "agency_leader",
+      "partner",
+      "press",
+      "unknown"
+    ],
+    "verification_status": [
+      "pending",
+      "verified",
+      "rejected",
+      "outdated"
+    ],
+    "monitoring_priority": [
+      "critical",
+      "high",
+      "medium",
+      "low"
+    ]
+  },
+  "items": []
+}

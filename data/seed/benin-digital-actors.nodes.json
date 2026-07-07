@@ -1,0 +1,614 @@
+[
+  {
+    "id": "M_Minist_re_de_la_Justice_et_de_la_L_gisla",
+    "label": "Ministère de la Justice et de la Législation",
+    "type": "ministere",
+    "ministre": "Yvon DETCHENOU",
+    "dsi": null,
+    "sg": null
+  },
+  {
+    "id": "M_Minist_rede_l__conomie_et_des_Finances",
+    "label": "Ministèrede l'Économie et des Finances",
+    "type": "ministere",
+    "ministre": "Aristide MEDENOU",
+    "dsi": "Paterne Soumaho ou Alain AHOUNOU",
+    "sg": null
+  },
+  {
+    "id": "M_Minist_re_des_Affaires_Etrang_res",
+    "label": "Ministère des Affaires Etrangères",
+    "type": "ministere",
+    "ministre": "Corinne AMORI BRUNET",
+    "dsi": "Thierry M. AHOUASSOU",
+    "sg": null
+  },
+  {
+    "id": "M_Minist_re_de_l_Int_rieur_et_S_curit__Pub",
+    "label": "Ministère de l'Intérieur et Sécurité Publique",
+    "type": "ministere",
+    "ministre": "Djibril MAMA CISSE MOUSSA",
+    "dsi": null,
+    "sg": null
+  },
+  {
+    "id": "M_Minist_re_de_la_D_fense_Nationale",
+    "label": "Ministère de la Défense Nationale",
+    "type": "ministere",
+    "ministre": "Gildas AGONKAN",
+    "dsi": null,
+    "sg": null
+  },
+  {
+    "id": "M_Minist_re_du_Tourisme__Commerce_Ext_rieu",
+    "label": "Ministère du Tourisme, Commerce Extérieur, Industrie, Promotion Investissement",
+    "type": "ministere",
+    "ministre": "Olushegun ADJADI BAKARI",
+    "dsi": null,
+    "sg": null
+  },
+  {
+    "id": "M_Minist_re_de_l_Agriculture___levage_et_P",
+    "label": "Ministère de l'Agriculture, Élevage et Pêche",
+    "type": "ministere",
+    "ministre": "Adin Yeton BLOUKOUNON GOUBALAN",
+    "dsi": null,
+    "sg": null
+  },
+  {
+    "id": "M_Minist_re_de_la_Sant_",
+    "label": "Ministère de la Santé",
+    "type": "ministere",
+    "ministre": "Benjamin Ignace Bodounrin HOUNKPATIN",
+    "dsi": null,
+    "sg": null
+  },
+  {
+    "id": "M_Minist_re_de_l_Enseignement_Sup_rieur_et",
+    "label": "Ministère de l'Enseignement Supérieur et Recherche Scientifique",
+    "type": "ministere",
+    "ministre": "Sèdami MEDEGAN FAGLA",
+    "dsi": null,
+    "sg": null
+  },
+  {
+    "id": "M_Minist_re_de_l_Enseignement_Secondaire",
+    "label": "Ministère de l'Enseignement Secondaire",
+    "type": "ministere",
+    "ministre": "Clément KOUCHADE",
+    "dsi": null,
+    "sg": null
+  },
+  {
+    "id": "M_Minist_re_des_Enseignements_Maternel_et_",
+    "label": "Ministère des Enseignements Maternel et Primaire",
+    "type": "ministere",
+    "ministre": "Armand Kuyema NATTA",
+    "dsi": null,
+    "sg": null
+  },
+  {
+    "id": "M_Minist_re_de_la_Famille_et_Action_Social",
+    "label": "Ministère de la Famille et Action Sociale",
+    "type": "ministere",
+    "ministre": "Véronique TOGNIFODE",
+    "dsi": null,
+    "sg": null
+  },
+  {
+    "id": "M_Minist_re_de_la_D_centralisation_et_Gouv",
+    "label": "Ministère de la Décentralisation et Gouvernance Locale",
+    "type": "ministere",
+    "ministre": "Janvier YAHOUEDEOU",
+    "dsi": null,
+    "sg": null
+  },
+  {
+    "id": "M_Minist_re_de_la_Culture__Arts_et_Patrimo",
+    "label": "Ministère de la Culture, Arts et Patrimoine",
+    "type": "ministere",
+    "ministre": "Yassine LATOUNDJI",
+    "dsi": null,
+    "sg": null
+  },
+  {
+    "id": "M_Minist_re_du_Commerce_Int_rieur",
+    "label": "Ministère du Commerce Intérieur",
+    "type": "ministere",
+    "ministre": "Shadiya Alimatou ASSOUMAN",
+    "dsi": null,
+    "sg": null
+  },
+  {
+    "id": "M_Minist_re_de_la_Transformation_Digitale_",
+    "label": "Ministère de la Transformation Digitale et Innovation",
+    "type": "ministere",
+    "ministre": "Mahuna AKPLOGAN",
+    "dsi": "Dorine HOUNKPE",
+    "sg": null
+  },
+  {
+    "id": "M_Minist_re_de_l__nergie__Eau_et_Mines",
+    "label": "Ministère de l'Énergie, Eau et Mines",
+    "type": "ministere",
+    "ministre": "Edouard DAHOME",
+    "dsi": "Eunice France Eurydice PEDRO",
+    "sg": null
+  },
+  {
+    "id": "M_Minist_re_du_Cadre_de_Vie_et_Transports",
+    "label": "Ministère du Cadre de Vie et Transports",
+    "type": "ministere",
+    "ministre": "Georges ALE",
+    "dsi": "Dr Abdou-Aziz SOBABE",
+    "sg": null
+  },
+  {
+    "id": "M_Minist_re_des_PME__Promotion_Emploi",
+    "label": "Ministère des PME, Promotion Emploi",
+    "type": "ministere",
+    "ministre": "Awaou BACO",
+    "dsi": null,
+    "sg": null
+  },
+  {
+    "id": "M_Minist_re_de_la_Communication_et_M_dias",
+    "label": "Ministère de la Communication et Médias",
+    "type": "ministere",
+    "ministre": "Aurelie Adam SOULE ZOUMAROU",
+    "dsi": null,
+    "sg": null
+  },
+  {
+    "id": "M_Minist_re_des_Sports_et_Engagement_Civiq",
+    "label": "Ministère des Sports et Engagement Civique",
+    "type": "ministere",
+    "ministre": "Benoît K. M. DATO",
+    "dsi": null,
+    "sg": null
+  },
+  {
+    "id": "S_SBIN___Soci_t__B_ninoise_d_Infrastructur",
+    "label": "SBIN — Société Béninoise d’Infrastructures Numériques (très pertinente pour toi)",
+    "type": "societe"
+  },
+  {
+    "id": "S_SBIR___Soci_t__B_ninoise_des_Infrastruct",
+    "label": "SBIR — Société Béninoise des Infrastructures de Radiodiffusion",
+    "type": "societe"
+  },
+  {
+    "id": "S_PAC___Port_Autonome_de_Cotonou",
+    "label": "PAC — Port Autonome de Cotonou",
+    "type": "societe"
+  },
+  {
+    "id": "S_SAB___Soci_t__des_A_roports_du_B_nin",
+    "label": "SAB — Société des Aéroports du Bénin",
+    "type": "societe"
+  },
+  {
+    "id": "S_SoPIE_SA___Soci_t__des_Patrimoines_Immob",
+    "label": "SoPIE SA — Société des Patrimoines Immobiliers de l’État",
+    "type": "societe"
+  },
+  {
+    "id": "S_SBEE___Soci_t__B_ninoise_d__nergie__lect",
+    "label": "SBEE — Société Béninoise d’Énergie Électrique",
+    "type": "societe"
+  },
+  {
+    "id": "S_SONEB___Soci_t__Nationale_des_Eaux_du_B_",
+    "label": "SONEB — Société Nationale des Eaux du Bénin",
+    "type": "societe"
+  },
+  {
+    "id": "S_SBPE___Soci_t__B_ninoise_de_Production_d",
+    "label": "SBPE — Société Béninoise de Production d’Énergie",
+    "type": "societe"
+  },
+  {
+    "id": "S_SNHB___Soci_t__Nationale_des_Hydrocarbur",
+    "label": "SNHB — Société Nationale des Hydrocarbures du Bénin",
+    "type": "societe"
+  },
+  {
+    "id": "S_LNB___Loterie_Nationale_du_B_nin",
+    "label": "LNB — Loterie Nationale du Bénin",
+    "type": "societe"
+  },
+  {
+    "id": "S_SEGUB___Soci_t__d_Exploitation_du_Guiche",
+    "label": "SEGUB — Société d’Exploitation du Guichet Unique du Bénin",
+    "type": "societe"
+  },
+  {
+    "id": "S_LPB_SA___La_Poste_du_B_nin",
+    "label": "LPB SA — La Poste du Bénin",
+    "type": "societe"
+  },
+  {
+    "id": "S_SGDS___Soci_t__de_Gestion_des_D_chets_et",
+    "label": "SGDS — Société de Gestion des Déchets et de la Salubrité",
+    "type": "societe"
+  },
+  {
+    "id": "S_SoNaMA___Soci_t__Nationale_de_la_M_canis",
+    "label": "SoNaMA — Société Nationale de la Mécanisation Agricole",
+    "type": "societe"
+  },
+  {
+    "id": "S_SOBAA___Soci_t__B_ninoise_des_Am_nagemen",
+    "label": "SOBAA — Société Béninoise des Aménagements Agricoles",
+    "type": "societe"
+  },
+  {
+    "id": "S_SODESEP___Soci_t__de_D_veloppement_des_S",
+    "label": "SODESEP — Société de Développement des Semences et Plants",
+    "type": "societe"
+  },
+  {
+    "id": "S_SONAB___Soci_t__Nationale_du_Bois",
+    "label": "SONAB — Société Nationale du Bois",
+    "type": "societe"
+  },
+  {
+    "id": "S_SoBAPS___Soci_t__B_ninoise_d_Approvision",
+    "label": "SoBAPS — Société Béninoise d’Approvisionnement des Produits de Santé",
+    "type": "societe"
+  },
+  {
+    "id": "S_GDIZ__Zone_Industrielle_de_Glo_Djigb__",
+    "label": "GDIZ (Zone Industrielle de Glo-Djigbé)",
+    "type": "societe"
+  },
+  {
+    "id": "I_S_m__City",
+    "label": "Sèmè City",
+    "type": "incubateur"
+  },
+  {
+    "id": "I_Foxlabs",
+    "label": "Foxlabs",
+    "type": "incubateur"
+  },
+  {
+    "id": "I_BLO_Lab",
+    "label": "BLO Lab",
+    "type": "incubateur"
+  },
+  {
+    "id": "I_Future_Studio",
+    "label": "Future Studio",
+    "type": "incubateur"
+  },
+  {
+    "id": "I_229Founders",
+    "label": "229Founders",
+    "type": "incubateur"
+  },
+  {
+    "id": "I_MTN_Innovation_Hub",
+    "label": "MTN Innovation Hub",
+    "type": "incubateur"
+  },
+  {
+    "id": "A_Agences_gouvernementales",
+    "label": "Agences gouvernementales",
+    "type": "agence"
+  },
+  {
+    "id": "D_directions_g_n_rales_en_lien_avec_les_mi",
+    "label": "directions générales en lien avec les ministères clés",
+    "type": "direction"
+  },
+  {
+    "id": "A_AGLO___Agence_pour_la_Gestion_de_la_Logi",
+    "label": "AGLO — Agence pour la Gestion de la Logistique des Officiels (gestion des déplacements officiels, billets d’avion, véhicules)",
+    "type": "agence"
+  },
+  {
+    "id": "A_ANB___Archives_Nationales_du_B_nin",
+    "label": "ANB — Archives Nationales du Bénin",
+    "type": "agence"
+  },
+  {
+    "id": "A_ADSC___Agence_de_D_veloppement_de_S_m__C",
+    "label": "ADSC — Agence de Développement de Sèmè City",
+    "type": "agence"
+  },
+  {
+    "id": "A_ANPT___Agence_Nationale_de_Promotion_des",
+    "label": "ANPT — Agence Nationale de Promotion des Patrimoines et du Tourisme",
+    "type": "agence"
+  },
+  {
+    "id": "A_Direction_de_la_Digitalisation__DD_",
+    "label": "Direction de la Digitalisation (DD)",
+    "type": "agence"
+  },
+  {
+    "id": "A_INF___Institut_National_de_la_Femme",
+    "label": "INF — Institut National de la Femme",
+    "type": "agence"
+  },
+  {
+    "id": "A_ANIP___Agence_Nationale_d_Identification",
+    "label": "ANIP — Agence Nationale d’Identification des Personnes",
+    "type": "agence"
+  },
+  {
+    "id": "A_APIEX___Agence_pour_la_Promotion_des_Inv",
+    "label": "APIEX — Agence pour la Promotion des Investissements et des Exportations",
+    "type": "agence"
+  },
+  {
+    "id": "A_ASIN___Agence_des_Syst_mes_d_Information",
+    "label": "ASIN — Agence des Systèmes d’Information et du Numérique (très importante pour tes projets digitaux/IA)",
+    "type": "agence"
+  },
+  {
+    "id": "A_ANDF___Agence_Nationale_du_Domaine_et_du",
+    "label": "ANDF — Agence Nationale du Domaine et du Foncier",
+    "type": "agence"
+  },
+  {
+    "id": "A_INStaD___Institut_National_de_la_Statist",
+    "label": "INStaD — Institut National de la Statistique et de la Démographie",
+    "type": "agence"
+  },
+  {
+    "id": "D_Direction_G_n_rale_du_Budget__DGB_",
+    "label": "Direction Générale du Budget (DGB)",
+    "type": "direction"
+  },
+  {
+    "id": "A_ANSSFD___Agence_Nationale_de_Surveillanc",
+    "label": "ANSSFD — Agence Nationale de Surveillance des Systèmes Financiers Décentralisés",
+    "type": "agence"
+  },
+  {
+    "id": "D_Direction_G_n_rale_des_Imp_ts__DGI_",
+    "label": "Direction Générale des Impôts (DGI)",
+    "type": "direction"
+  },
+  {
+    "id": "D_Direction_G_n_rale_du_Tr_sor_et_de_la_Co",
+    "label": "Direction Générale du Trésor et de la Comptabilité Publique (DGTCP)",
+    "type": "direction"
+  },
+  {
+    "id": "D_Direction_G_n_rale_du_Financement_du_D_v",
+    "label": "Direction Générale du Financement du Développement",
+    "type": "direction"
+  },
+  {
+    "id": "A_ACPR___Agence_de_Collecte_des_Paiements_",
+    "label": "ACPR — Agence de Collecte des Paiements et du Recouvrement",
+    "type": "agence"
+  },
+  {
+    "id": "D_Direction_G_n_rale_des_Douanes__DGD_",
+    "label": "Direction Générale des Douanes (DGD)",
+    "type": "direction"
+  },
+  {
+    "id": "A_ANAT___Agence_Nationale_d_Am_nagement_du",
+    "label": "ANAT — Agence Nationale d’Aménagement du Territoire",
+    "type": "agence"
+  },
+  {
+    "id": "D_Direction_G_n_rale_du_Mat_riel_et_de_la_",
+    "label": "Direction Générale du Matériel et de la Logistique (DGML)",
+    "type": "direction"
+  },
+  {
+    "id": "A_ABE___Agence_B_ninoise_pour_l_Environnem",
+    "label": "ABE — Agence Béninoise pour l’Environnement",
+    "type": "agence"
+  },
+  {
+    "id": "A_ANAC___Agence_Nationale_de_l_Aviation_Ci",
+    "label": "ANAC — Agence Nationale de l’Aviation Civile",
+    "type": "agence"
+  },
+  {
+    "id": "D_Direction_G_n_rale_de_la_Construction_et",
+    "label": "Direction Générale de la Construction et de l’Habitat",
+    "type": "direction"
+  },
+  {
+    "id": "A_ANaTT___Agence_Nationale_des_Transports_",
+    "label": "ANaTT — Agence Nationale des Transports Terrestres",
+    "type": "agence"
+  },
+  {
+    "id": "A_CENAGREF___Centre_National_pour_la_Gesti",
+    "label": "CENAGREF — Centre National pour la Gestion des Réserves de Faune",
+    "type": "agence"
+  },
+  {
+    "id": "D_Direction_G_n_rale_de_l_Environnement_et",
+    "label": "Direction Générale de l’Environnement et du Climat",
+    "type": "direction"
+  },
+  {
+    "id": "A_METEO_BENIN___Agence_Nationale_de_la_M_t",
+    "label": "METEO BENIN — Agence Nationale de la Météorologie",
+    "type": "agence"
+  },
+  {
+    "id": "D_Direction_G_n_rale_du_D_veloppement_Urba",
+    "label": "Direction Générale du Développement Urbain",
+    "type": "direction"
+  },
+  {
+    "id": "A_ATDA__plusieurs_p_les____Agences_Territo",
+    "label": "ATDA (plusieurs pôles) — Agences Territoriales de Développement Agricole",
+    "type": "agence"
+  },
+  {
+    "id": "A_ABSSA___Agence_B_ninoise_de_S_curit__San",
+    "label": "ABSSA — Agence Béninoise de Sécurité Sanitaire des Aliments",
+    "type": "agence"
+  },
+  {
+    "id": "A_FNDA___Fonds_National_de_D_veloppement_A",
+    "label": "FNDA — Fonds National de Développement Agricole",
+    "type": "agence"
+  },
+  {
+    "id": "A_INRAB___Institut_National_des_Recherches",
+    "label": "INRAB — Institut National des Recherches Agricoles du Bénin",
+    "type": "agence"
+  },
+  {
+    "id": "A_SoNaMA___Soci_t__Nationale_de_la_M_canis",
+    "label": "SoNaMA — Société Nationale de la Mécanisation Agricole",
+    "type": "agence"
+  },
+  {
+    "id": "A_ANPS___Agence_Nationale_de_Protection_So",
+    "label": "ANPS — Agence Nationale de Protection Sociale",
+    "type": "agence"
+  },
+  {
+    "id": "A_ANCQ___ANCQPSE___Agence_Nationale_de_Con",
+    "label": "ANCQ / ANCQPSE — Agence Nationale de Contrôle de Qualité des produits de santé et de l’eau",
+    "type": "agence"
+  },
+  {
+    "id": "A_AISEM___Agence_des_Infrastructures_Sanit",
+    "label": "AISEM — Agence des Infrastructures Sanitaires, des Équipements et de la Maintenance",
+    "type": "agence"
+  },
+  {
+    "id": "A_Divers_CHU_et_h_pitaux_d_partementaux__C",
+    "label": "Divers CHU et hôpitaux départementaux (CNHU-HKM, etc.)",
+    "type": "agence"
+  },
+  {
+    "id": "A_ANAEPMR___Agence_Nationale_d_Approvision",
+    "label": "ANAEPMR — Agence Nationale d’Approvisionnement en Eau Potable en Milieu Rural",
+    "type": "agence"
+  },
+  {
+    "id": "D_Direction_G_n_rale_des_Hydrocarbures_et_",
+    "label": "Direction Générale des Hydrocarbures et Combustibles Fossiles",
+    "type": "direction"
+  },
+  {
+    "id": "D_Direction_G_n_rale_des_Mines",
+    "label": "Direction Générale des Mines",
+    "type": "direction"
+  },
+  {
+    "id": "A_CONTRELEC___Agence_de_Contr_le_des_Insta",
+    "label": "CONTRELEC — Agence de Contrôle des Installations Électriques",
+    "type": "agence"
+  },
+  {
+    "id": "D_Direction_G_n_rale_de_l_Eau",
+    "label": "Direction Générale de l’Eau",
+    "type": "direction"
+  },
+  {
+    "id": "D_Direction_G_n_rale_de_l__nergie__DGE_",
+    "label": "Direction Générale de l’Énergie (DGE)",
+    "type": "direction"
+  },
+  {
+    "id": "D_Direction_G_n_rale_du_Protocole_d__tat_e",
+    "label": "Direction Générale du Protocole d’État et des Conférences (DGPEC)",
+    "type": "direction"
+  },
+  {
+    "id": "A_ANPE___Agence_Nationale_pour_l_Emploi",
+    "label": "ANPE — Agence Nationale pour l’Emploi",
+    "type": "agence"
+  },
+  {
+    "id": "A_ADPME___Agence_de_D_veloppement_des_Peti",
+    "label": "ADPME — Agence de Développement des Petites et Moyennes Entreprises",
+    "type": "agence"
+  },
+  {
+    "id": "A_ABT___Agence_B_ninoise_du_Tourisme",
+    "label": "ABT — Agence Béninoise du Tourisme",
+    "type": "agence"
+  },
+  {
+    "id": "A_ANSR___Autorit__Nationale_de_S_ret__Radi",
+    "label": "ANSR — Autorité Nationale de Sûreté Radiologique et de Radioprotection",
+    "type": "agence"
+  },
+  {
+    "id": "A_ABPC___Agence_B_ninoise_de_la_Protection",
+    "label": "ABPC — Agence Béninoise de la Protection Civile",
+    "type": "agence"
+  },
+  {
+    "id": "P_D_ploiement_Internet_haut_et_tr_s_haut_d",
+    "label": "Déploiement Internet haut et très haut débit (Phase 2)",
+    "type": "projet",
+    "descriptif": "Couverture nationale fibre optique, 4G/5G",
+    "etat": "En cours",
+    "executant": "ASIN + opérateurs (MTN, Moov)",
+    "financeur": null
+  },
+  {
+    "id": "P_Administration_Intelligente___Smart_Gouv",
+    "label": "Administration Intelligente / Smart Gouv (Phase 2)",
+    "type": "projet",
+    "descriptif": "Dématérialisation services publics, plateformes intégrées",
+    "etat": "En cours",
+    "executant": "ASIN + ministères",
+    "financeur": null
+  },
+  {
+    "id": "P_D_veloppement_des_usages_et_de_la_confia",
+    "label": "Développement des usages et de la confiance numériques",
+    "type": "projet",
+    "descriptif": "Cybersécurité, services de confiance, e-signature",
+    "etat": "En cours",
+    "executant": "ASIN",
+    "financeur": null
+  },
+  {
+    "id": "P_Transformation_num_rique_des_collectivit",
+    "label": "Transformation numérique des collectivités locales",
+    "type": "projet",
+    "descriptif": "E-gouvernance au niveau communal/départemental",
+    "etat": "En cours",
+    "executant": "ASIN + MDGL",
+    "financeur": null
+  },
+  {
+    "id": "P_D_veloppement_du_num_rique_dans_l_enseig",
+    "label": "Développement du numérique dans l’enseignement supérieur",
+    "type": "projet",
+    "descriptif": "Plateformes e-learning, équipements",
+    "etat": "En cours",
+    "executant": "MESRS + Sèmè City",
+    "financeur": null
+  },
+  {
+    "id": "P__cole_des_M_tiers_du_Num_rique",
+    "label": "École des Métiers du Numérique",
+    "type": "projet",
+    "descriptif": "formations (Bachelor Digitalisation & Data Science)",
+    "etat": "En cours",
+    "executant": "Sèmè City",
+    "financeur": null
+  },
+  {
+    "id": "HUB_SOC",
+    "label": "Sociétés d'État",
+    "type": "hub_societe"
+  },
+  {
+    "id": "HUB_INC",
+    "label": "Incubateurs & Accélérateurs",
+    "type": "hub_incubateur"
+  }
+]

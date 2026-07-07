@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cartographie Digitale — Bénin</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sb:260px; --pw:380px;
+  --bg:#07090f; --sur:#0f1623; --card:#141e2e; --brd:#1e2d45;
+  --tx:#e2e8f0; --mu:#4a6080; --mu2:#647d99;
+  --cm:#7c8cf8; --ca:#2dd4a8; --cd:#f59e0b; --cs:#a78bfa;
+  --ci:#fb923c; --cp:#f87171; --chs:#9db5ce; --chi:#fcd34d;
+  --acc:#14b8a6;
+  font-family:'Inter',system-ui,sans-serif;
+}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx)}
+
+/* ── Layout ─── */
+.app{display:flex;height:100vh}
+
+/* ── Sidebar ─── */
+.sb{
+  width:var(--sb);flex-shrink:0;
+  background:var(--sur);border-right:1px solid var(--brd);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.sb-top{padding:18px 16px 14px;border-bottom:1px solid var(--brd)}
+.logo{display:flex;align-items:center;gap:9px}
+.logo-icon{
+  width:32px;height:32px;border-radius:8px;
+  background:linear-gradient(135deg,#0ea5e9,#14b8a6);
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+}
+.logo-text{font-size:13px;font-weight:700;letter-spacing:.3px}
+.logo-sub{font-size:10.5px;color:var(--mu);margin-top:2px}
+
+.srch{padding:12px 12px 6px;position:relative}
+.srch input{
+  width:100%;background:#0a1220;border:1px solid var(--brd);
+  border-radius:7px;padding:8px 10px 8px 32px;
+  color:var(--tx);font-size:12.5px;outline:none;transition:border-color .15s;
+}
+.srch input:focus{border-color:var(--acc)}
+.srch input::placeholder{color:var(--mu)}
+.srch-ico{position:absolute;left:21px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:13px}
+
+.sb-sect{padding:10px 14px 5px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--mu)}
+
+.flt{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 14px;cursor:pointer;user-select:none;
+  font-size:12.5px;color:var(--mu2);transition:background .12s;
+}
+.flt:hover{background:#111d2e;color:var(--tx)}
+.flt.on{background:#0c1e32;color:var(--tx)}
+.flt-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.flt-cnt{margin-left:auto;font-size:10.5px;background:#1a2640;padding:1px 7px;border-radius:99px;color:var(--mu2)}
+
+.divider{height:1px;background:var(--brd);margin:8px 0}
+
+.view-row{display:flex;gap:4px;padding:8px 12px}
+.vbtn{
+  flex:1;padding:7px 4px;font-size:12px;font-weight:500;
+  border:1px solid var(--brd);background:transparent;
+  color:var(--mu2);border-radius:6px;cursor:pointer;transition:all .15s;
+}
+.vbtn.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+
+.sb-min-list{flex:1;overflow-y:auto;padding:4px 0}
+.sb-min-list::-webkit-scrollbar{width:4px}
+.sb-min-list::-webkit-scrollbar-track{background:transparent}
+.sb-min-list::-webkit-scrollbar-thumb{background:var(--brd);border-radius:2px}
+.mn-item{
+  padding:7px 14px;font-size:12px;color:var(--mu2);
+  cursor:pointer;border-left:2px solid transparent;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:all .12s;
+}
+.mn-item:hover{color:var(--tx);background:#0c1e32;border-left-color:var(--cm)}
+.mn-item.hi{color:var(--cm);border-left-color:var(--cm);background:#0c1e32}
+
+.sb-foot{padding:12px 14px;border-top:1px solid var(--brd);flex-shrink:0}
+.stat{display:flex;justify-content:space-between;font-size:11px;color:var(--mu);margin-bottom:3px}
+.stat span:last-child{color:var(--mu2);font-weight:500}
+
+/* ── Main ─── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.topbar{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 18px;background:var(--sur);
+  border-bottom:1px solid var(--brd);flex-shrink:0;
+}
+.topbar-label{font-size:13px;color:var(--mu2)}
+.topbar-label strong{color:var(--tx);font-weight:600}
+.topbar-badge{
+  margin-left:auto;font-size:11px;padding:3px 10px;
+  background:#1a2640;border-radius:99px;color:var(--mu2);
+}
+
+/* ── Graph ─── */
+.gcont{flex:1;position:relative;overflow:hidden}
+#gsvg{width:100%;height:100%}
+
+.legend{
+  position:absolute;top:14px;left:14px;z-index:20;
+  background:rgba(7,9,15,.85);backdrop-filter:blur(6px);
+  border:1px solid var(--brd);border-radius:9px;
+  padding:12px 15px;font-size:11.5px;
+}
+.lg-row{display:flex;align-items:center;gap:7px;margin-bottom:6px;color:#8aa3be}
+.lg-row:last-child{margin-bottom:0}
+.lg-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.lg-cnt{margin-left:auto;padding-left:12px;color:var(--mu);font-size:10.5px}
+
+.zc{position:absolute;bottom:18px;right:18px;display:flex;flex-direction:column;gap:4px;z-index:20}
+.zb{
+  width:34px;height:34px;border-radius:7px;
+  background:var(--card);border:1px solid var(--brd);
+  color:var(--tx);font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .13s;
+}
+.zb:hover{background:var(--brd)}
+
+/* tooltip */
+.tip{
+  position:absolute;pointer-events:none;
+  background:#192636;border:1px solid #2a4060;
+  border-radius:8px;padding:10px 13px;font-size:12px;
+  max-width:240px;box-shadow:0 8px 30px rgba(0,0,0,.7);
+  opacity:0;transition:opacity .12s;z-index:90;
+}
+.tip-type{font-size:10px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px}
+.tip-name{font-weight:600;line-height:1.35}
+.tip-sub{font-size:11px;color:var(--mu2);margin-top:4px}
+
+/* ── List view ─── */
+.lview{display:none;flex:1;overflow-y:auto;padding:20px;background:var(--bg)}
+.lview.on{display:block}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.lcard{
+  background:var(--card);border:1px solid var(--brd);
+  border-radius:9px;padding:13px 15px;cursor:pointer;
+  transition:border-color .15s,transform .1s;
+}
+.lcard:hover{border-color:var(--acc);transform:translateY(-1px)}
+.lc-type{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;display:flex;align-items:center;gap:5px;margin-bottom:7px}
+.lc-dot{width:6px;height:6px;border-radius:50%}
+.lc-name{font-size:13px;font-weight:500;line-height:1.4}
+.lc-meta{margin-top:7px;font-size:11.5px;color:var(--mu2)}
+
+/* ── Detail panel ─── */
+.dp{
+  position:fixed;right:0;top:0;bottom:0;width:var(--pw);
+  background:var(--sur);border-left:1px solid var(--brd);
+  transform:translateX(100%);transition:transform .22s cubic-bezier(.4,0,.2,1);
+  z-index:300;display:flex;flex-direction:column;
+}
+.dp.open{transform:translateX(0)}
+
+.dp-hd{
+  padding:16px 18px;border-bottom:1px solid var(--brd);
+  position:sticky;top:0;background:var(--sur);z-index:1;
+  display:flex;gap:10px;
+}
+.dp-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;border-radius:99px;
+  font-size:11px;font-weight:600;letter-spacing:.4px;margin-bottom:8px;
+}
+.dp-title{font-size:14.5px;font-weight:600;line-height:1.4;flex:1}
+.dp-close{
+  background:none;border:none;color:var(--mu);
+  font-size:18px;cursor:pointer;padding:2px;line-height:1;flex-shrink:0;
+  transition:color .12s;
+}
+.dp-close:hover{color:var(--tx)}
+
+.dp-body{padding:16px 18px;overflow-y:auto;flex:1}
+.dp-body::-webkit-scrollbar{width:4px}
+.dp-body::-webkit-scrollbar-thumb{background:var(--brd)}
+
+.prop{margin-bottom:18px}
+.prop-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mu);margin-bottom:5px}
+.prop-val{font-size:13px;line-height:1.5}
+.prop-empty{color:var(--mu);font-style:italic}
+
+.st-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;border-radius:99px;font-size:12px;font-weight:500;
+}
+.st-cours{background:rgba(251,191,36,.12);color:#fbbf24}
+.st-ok{background:rgba(45,212,168,.12);color:#2dd4a8}
+.st-def{background:rgba(100,120,140,.12);color:var(--mu2)}
+
+.conn-sec{margin-top:4px}
+.conn-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mu);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--card);border:1px solid var(--brd);
+  border-radius:6px;padding:5px 9px;font-size:11.5px;
+  cursor:pointer;transition:border-color .13s;max-width:220px;
+}
+.chip:hover{border-color:var(--acc)}
+.chip-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.chip-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.back{display:none;position:fixed;inset:0;z-index:290}
+.back.on{display:block}
+
+/* scrollbar global */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--brd);border-radius:3px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sb">
+  <div class="sb-top">
+    <div class="logo">
+      <div class="logo-icon">🗺️</div>
+      <div>
+        <div class="logo-text">Gouvernance BJ</div>
+        <div class="logo-sub">Digital Map · Bénin 2025</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="srch">
+    <span class="srch-ico">⌕</span>
+    <input id="srch" type="text" placeholder="Rechercher…">
+  </div>
+
+  <div class="sb-sect">Types d'entités</div>
+  <div id="filters">
+    <div class="flt on" data-t="all"><span class="flt-dot" style="background:#4a6080"></span>Tout afficher<span class="flt-cnt" id="cnt-all">0</span></div>
+    <div class="flt" data-t="ministere"><span class="flt-dot" style="background:var(--cm)"></span>Ministères<span class="flt-cnt" id="cnt-m">0</span></div>
+    <div class="flt" data-t="agence"><span class="flt-dot" style="background:var(--ca)"></span>Agences<span class="flt-cnt" id="cnt-a">0</span></div>
+    <div class="flt" data-t="direction"><span class="flt-dot" style="background:var(--cd)"></span>Directions générales<span class="flt-cnt" id="cnt-d">0</span></div>
+    <div class="flt" data-t="societe"><span class="flt-dot" style="background:var(--cs)"></span>Sociétés d'État<span class="flt-cnt" id="cnt-s">0</span></div>
+    <div class="flt" data-t="incubateur"><span class="flt-dot" style="background:var(--ci)"></span>Incubateurs<span class="flt-cnt" id="cnt-i">0</span></div>
+    <div class="flt" data-t="projet"><span class="flt-dot" style="background:var(--cp)"></span>Projets digitaux<span class="flt-cnt" id="cnt-p">0</span></div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sb-sect">Vue</div>
+  <div class="view-row">
+    <button class="vbtn on" id="vg">⬡ Réseau</button>
+    <button class="vbtn" id="vl">☰ Liste</button>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sb-sect">Ministères</div>
+  <div class="sb-min-list" id="min-list"></div>
+
+  <div class="sb-foot">
+    <div class="stat"><span>Nœuds affichés</span><span id="sn">—</span></div>
+    <div class="stat"><span>Connexions</span><span id="sl">—</span></div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-label"><strong id="tbl">Toutes les entités</strong> — cliquez pour explorer</div>
+    <div class="topbar-badge" id="tbb"></div>
+  </div>
+
+  <!-- Graph -->
+  <div class="gcont" id="gv">
+    <svg id="gsvg"></svg>
+    <div class="legend">
+      <div class="lg-row"><div class="lg-dot" style="background:var(--cm)"></div>Ministères<span class="lg-cnt" id="lm"></span></div>
+      <div class="lg-row"><div class="lg-dot" style="background:var(--ca)"></div>Agences<span class="lg-cnt" id="la"></span></div>
+      <div class="lg-row"><div class="lg-dot" style="background:var(--cd)"></div>Directions<span class="lg-cnt" id="ld"></span></div>
+      <div class="lg-row"><div class="lg-dot" style="background:var(--cs)"></div>Sociétés d'État<span class="lg-cnt" id="ls"></span></div>
+      <div class="lg-row"><div class="lg-dot" style="background:var(--ci)"></div>Incubateurs<span class="lg-cnt" id="li"></span></div>
+      <div class="lg-row"><div class="lg-dot" style="background:var(--cp)"></div>Projets digitaux<span class="lg-cnt" id="lp"></span></div>
+    </div>
+    <div class="zc">
+      <button class="zb" id="zi">+</button>
+      <button class="zb" id="zf">⊕</button>
+      <button class="zb" id="zo">−</button>
+    </div>
+    <div class="tip" id="tip"></div>
+  </div>
+
+  <!-- List -->
+  <div class="lview" id="lv"><div class="lgrid" id="lgrid"></div></div>
+</main>
+</div>
+
+<div class="back" id="back"></div>
+<div class="dp" id="dp">
+  <div class="dp-hd">
+    <div style="flex:1">
+      <div id="dp-badge" class="dp-badge"></div>
+      <div id="dp-title" class="dp-title"></div>
+    </div>
+    <button class="dp-close" id="dpc">✕</button>
+  </div>
+  <div class="dp-body" id="dpb"></div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════
+const G = {"nodes": [{"id": "M_Minist_re_de_la_Justice_et_de_la_L_gisla", "label": "Ministère de la Justice et de la Législation", "type": "ministere", "ministre": "Yvon DETCHENOU", "dsi": null, "sg": null}, {"id": "M_Minist_rede_l__conomie_et_des_Finances", "label": "Ministèrede l'Économie et des Finances", "type": "ministere", "ministre": "Aristide MEDENOU", "dsi": "Paterne Soumaho ou Alain AHOUNOU", "sg": null}, {"id": "M_Minist_re_des_Affaires_Etrang_res", "label": "Ministère des Affaires Etrangères", "type": "ministere", "ministre": "Corinne AMORI BRUNET", "dsi": "Thierry M. AHOUASSOU", "sg": null}, {"id": "M_Minist_re_de_l_Int_rieur_et_S_curit__Pub", "label": "Ministère de l'Intérieur et Sécurité Publique", "type": "ministere", "ministre": "Djibril MAMA CISSE MOUSSA", "dsi": null, "sg": null}, {"id": "M_Minist_re_de_la_D_fense_Nationale", "label": "Ministère de la Défense Nationale", "type": "ministere", "ministre": "Gildas AGONKAN", "dsi": null, "sg": null}, {"id": "M_Minist_re_du_Tourisme__Commerce_Ext_rieu", "label": "Ministère du Tourisme, Commerce Extérieur, Industrie, Promotion Investissement", "type": "ministere", "ministre": "Olushegun ADJADI BAKARI", "dsi": null, "sg": null}, {"id": "M_Minist_re_de_l_Agriculture___levage_et_P", "label": "Ministère de l'Agriculture, Élevage et Pêche", "type": "ministere", "ministre": "Adin Yeton BLOUKOUNON GOUBALAN", "dsi": null, "sg": null}, {"id": "M_Minist_re_de_la_Sant_", "label": "Ministère de la Santé", "type": "ministere", "ministre": "Benjamin Ignace Bodounrin HOUNKPATIN", "dsi": null, "sg": null}, {"id": "M_Minist_re_de_l_Enseignement_Sup_rieur_et", "label": "Ministère de l'Enseignement Supérieur et Recherche Scientifique", "type": "ministere", "ministre": "Sèdami MEDEGAN FAGLA", "dsi": null, "sg": null}, {"id": "M_Minist_re_de_l_Enseignement_Secondaire", "label": "Ministère de l'Enseignement Secondaire", "type": "ministere", "ministre": "Clément KOUCHADE", "dsi": null, "sg": null}, {"id": "M_Minist_re_des_Enseignements_Maternel_et_", "label": "Ministère des Enseignements Maternel et Primaire", "type": "ministere", "ministre": "Armand Kuyema NATTA", "dsi": null, "sg": null}, {"id": "M_Minist_re_de_la_Famille_et_Action_Social", "label": "Ministère de la Famille et Action Sociale", "type": "ministere", "ministre": "Véronique TOGNIFODE", "dsi": null, "sg": null}, {"id": "M_Minist_re_de_la_D_centralisation_et_Gouv", "label": "Ministère de la Décentralisation et Gouvernance Locale", "type": "ministere", "ministre": "Janvier YAHOUEDEOU", "dsi": null, "sg": null}, {"id": "M_Minist_re_de_la_Culture__Arts_et_Patrimo", "label": "Ministère de la Culture, Arts et Patrimoine", "type": "ministere", "ministre": "Yassine LATOUNDJI", "dsi": null, "sg": null}, {"id": "M_Minist_re_du_Commerce_Int_rieur", "label": "Ministère du Commerce Intérieur", "type": "ministere", "ministre": "Shadiya Alimatou ASSOUMAN", "dsi": null, "sg": null}, {"id": "M_Minist_re_de_la_Transformation_Digitale_", "label": "Ministère de la Transformation Digitale et Innovation", "type": "ministere", "ministre": "Mahuna AKPLOGAN", "dsi": "Dorine HOUNKPE", "sg": null}, {"id": "M_Minist_re_de_l__nergie__Eau_et_Mines", "label": "Ministère de l'Énergie, Eau et Mines", "type": "ministere", "ministre": "Edouard DAHOME", "dsi": "Eunice France Eurydice PEDRO", "sg": null}, {"id": "M_Minist_re_du_Cadre_de_Vie_et_Transports", "label": "Ministère du Cadre de Vie et Transports", "type": "ministere", "ministre": "Georges ALE", "dsi": "Dr Abdou-Aziz SOBABE", "sg": null}, {"id": "M_Minist_re_des_PME__Promotion_Emploi", "label": "Ministère des PME, Promotion Emploi", "type": "ministere", "ministre": "Awaou BACO", "dsi": null, "sg": null}, {"id": "M_Minist_re_de_la_Communication_et_M_dias", "label": "Ministère de la Communication et Médias", "type": "ministere", "ministre": "Aurelie Adam SOULE ZOUMAROU", "dsi": null, "sg": null}, {"id": "M_Minist_re_des_Sports_et_Engagement_Civiq", "label": "Ministère des Sports et Engagement Civique", "type": "ministere", "ministre": "Benoît K. M. DATO", "dsi": null, "sg": null}, {"id": "S_SBIN___Soci_t__B_ninoise_d_Infrastructur", "label": "SBIN — Société Béninoise d’Infrastructures Numériques (très pertinente pour toi)", "type": "societe"}, {"id": "S_SBIR___Soci_t__B_ninoise_des_Infrastruct", "label": "SBIR — Société Béninoise des Infrastructures de Radiodiffusion", "type": "societe"}, {"id": "S_PAC___Port_Autonome_de_Cotonou", "label": "PAC — Port Autonome de Cotonou", "type": "societe"}, {"id": "S_SAB___Soci_t__des_A_roports_du_B_nin", "label": "SAB — Société des Aéroports du Bénin", "type": "societe"}, {"id": "S_SoPIE_SA___Soci_t__des_Patrimoines_Immob", "label": "SoPIE SA — Société des Patrimoines Immobiliers de l’État", "type": "societe"}, {"id": "S_SBEE___Soci_t__B_ninoise_d__nergie__lect", "label": "SBEE — Société Béninoise d’Énergie Électrique", "type": "societe"}, {"id": "S_SONEB___Soci_t__Nationale_des_Eaux_du_B_", "label": "SONEB — Société Nationale des Eaux du Bénin", "type": "societe"}, {"id": "S_SBPE___Soci_t__B_ninoise_de_Production_d", "label": "SBPE — Société Béninoise de Production d’Énergie", "type": "societe"}, {"id": "S_SNHB___Soci_t__Nationale_des_Hydrocarbur", "label": "SNHB — Société Nationale des Hydrocarbures du Bénin", "type": "societe"}, {"id": "S_LNB___Loterie_Nationale_du_B_nin", "label": "LNB — Loterie Nationale du Bénin", "type": "societe"}, {"id": "S_SEGUB___Soci_t__d_Exploitation_du_Guiche", "label": "SEGUB — Société d’Exploitation du Guichet Unique du Bénin", "type": "societe"}, {"id": "S_LPB_SA___La_Poste_du_B_nin", "label": "LPB SA — La Poste du Bénin", "type": "societe"}, {"id": "S_SGDS___Soci_t__de_Gestion_des_D_chets_et", "label": "SGDS — Société de Gestion des Déchets et de la Salubrité", "type": "societe"}, {"id": "S_SoNaMA___Soci_t__Nationale_de_la_M_canis", "label": "SoNaMA — Société Nationale de la Mécanisation Agricole", "type": "societe"}, {"id": "S_SOBAA___Soci_t__B_ninoise_des_Am_nagemen", "label": "SOBAA — Société Béninoise des Aménagements Agricoles", "type": "societe"}, {"id": "S_SODESEP___Soci_t__de_D_veloppement_des_S", "label": "SODESEP — Société de Développement des Semences et Plants", "type": "societe"}, {"id": "S_SONAB___Soci_t__Nationale_du_Bois", "label": "SONAB — Société Nationale du Bois", "type": "societe"}, {"id": "S_SoBAPS___Soci_t__B_ninoise_d_Approvision", "label": "SoBAPS — Société Béninoise d’Approvisionnement des Produits de Santé", "type": "societe"}, {"id": "S_GDIZ__Zone_Industrielle_de_Glo_Djigb__", "label": "GDIZ (Zone Industrielle de Glo-Djigbé)", "type": "societe"}, {"id": "I_S_m__City", "label": "Sèmè City", "type": "incubateur"}, {"id": "I_Foxlabs", "label": "Foxlabs", "type": "incubateur"}, {"id": "I_BLO_Lab", "label": "BLO Lab", "type": "incubateur"}, {"id": "I_Future_Studio", "label": "Future Studio", "type": "incubateur"}, {"id": "I_229Founders", "label": "229Founders", "type": "incubateur"}, {"id": "I_MTN_Innovation_Hub", "label": "MTN Innovation Hub", "type": "incubateur"}, {"id": "A_Agences_gouvernementales", "label": "Agences gouvernementales", "type": "agence"}, {"id": "D_directions_g_n_rales_en_lien_avec_les_mi", "label": "directions générales en lien avec les ministères clés", "type": "direction"}, {"id": "A_AGLO___Agence_pour_la_Gestion_de_la_Logi", "label": "AGLO — Agence pour la Gestion de la Logistique des Officiels (gestion des déplacements officiels, billets d’avion, véhicules)", "type": "agence"}, {"id": "A_ANB___Archives_Nationales_du_B_nin", "label": "ANB — Archives Nationales du Bénin", "type": "agence"}, {"id": "A_ADSC___Agence_de_D_veloppement_de_S_m__C", "label": "ADSC — Agence de Développement de Sèmè City", "type": "agence"}, {"id": "A_ANPT___Agence_Nationale_de_Promotion_des", "label": "ANPT — Agence Nationale de Promotion des Patrimoines et du Tourisme", "type": "agence"}, {"id": "A_Direction_de_la_Digitalisation__DD_", "label": "Direction de la Digitalisation (DD)", "type": "agence"}, {"id": "A_INF___Institut_National_de_la_Femme", "label": "INF — Institut National de la Femme", "type": "agence"}, {"id": "A_ANIP___Agence_Nationale_d_Identification", "label": "ANIP — Agence Nationale d’Identification des Personnes", "type": "agence"}, {"id": "A_APIEX___Agence_pour_la_Promotion_des_Inv", "label": "APIEX — Agence pour la Promotion des Investissements et des Exportations", "type": "agence"}, {"id": "A_ASIN___Agence_des_Syst_mes_d_Information", "label": "ASIN — Agence des Systèmes d’Information et du Numérique (très importante pour tes projets digitaux/IA)", "type": "agence"}, {"id": "A_ANDF___Agence_Nationale_du_Domaine_et_du", "label": "ANDF — Agence Nationale du Domaine et du Foncier", "type": "agence"}, {"id": "A_INStaD___Institut_National_de_la_Statist", "label": "INStaD — Institut National de la Statistique et de la Démographie", "type": "agence"}, {"id": "D_Direction_G_n_rale_du_Budget__DGB_", "label": "Direction Générale du Budget (DGB)", "type": "direction"}, {"id": "A_ANSSFD___Agence_Nationale_de_Surveillanc", "label": "ANSSFD — Agence Nationale de Surveillance des Systèmes Financiers Décentralisés", "type": "agence"}, {"id": "D_Direction_G_n_rale_des_Imp_ts__DGI_", "label": "Direction Générale des Impôts (DGI)", "type": "direction"}, {"id": "D_Direction_G_n_rale_du_Tr_sor_et_de_la_Co", "label": "Direction Générale du Trésor et de la Comptabilité Publique (DGTCP)", "type": "direction"}, {"id": "D_Direction_G_n_rale_du_Financement_du_D_v", "label": "Direction Générale du Financement du Développement", "type": "direction"}, {"id": "A_ACPR___Agence_de_Collecte_des_Paiements_", "label": "ACPR — Agence de Collecte des Paiements et du Recouvrement", "type": "agence"}, {"id": "D_Direction_G_n_rale_des_Douanes__DGD_", "label": "Direction Générale des Douanes (DGD)", "type": "direction"}, {"id": "A_ANAT___Agence_Nationale_d_Am_nagement_du", "label": "ANAT — Agence Nationale d’Aménagement du Territoire", "type": "agence"}, {"id": "D_Direction_G_n_rale_du_Mat_riel_et_de_la_", "label": "Direction Générale du Matériel et de la Logistique (DGML)", "type": "direction"}, {"id": "A_ABE___Agence_B_ninoise_pour_l_Environnem", "label": "ABE — Agence Béninoise pour l’Environnement", "type": "agence"}, {"id": "A_ANAC___Agence_Nationale_de_l_Aviation_Ci", "label": "ANAC — Agence Nationale de l’Aviation Civile", "type": "agence"}, {"id": "D_Direction_G_n_rale_de_la_Construction_et", "label": "Direction Générale de la Construction et de l’Habitat", "type": "direction"}, {"id": "A_ANaTT___Agence_Nationale_des_Transports_", "label": "ANaTT — Agence Nationale des Transports Terrestres", "type": "agence"}, {"id": "A_CENAGREF___Centre_National_pour_la_Gesti", "label": "CENAGREF — Centre National pour la Gestion des Réserves de Faune", "type": "agence"}, {"id": "D_Direction_G_n_rale_de_l_Environnement_et", "label": "Direction Générale de l’Environnement et du Climat", "type": "direction"}, {"id": "A_METEO_BENIN___Agence_Nationale_de_la_M_t", "label": "METEO BENIN — Agence Nationale de la Météorologie", "type": "agence"}, {"id": "D_Direction_G_n_rale_du_D_veloppement_Urba", "label": "Direction Générale du Développement Urbain", "type": "direction"}, {"id": "A_ATDA__plusieurs_p_les____Agences_Territo", "label": "ATDA (plusieurs pôles) — Agences Territoriales de Développement Agricole", "type": "agence"}, {"id": "A_ABSSA___Agence_B_ninoise_de_S_curit__San", "label": "ABSSA — Agence Béninoise de Sécurité Sanitaire des Aliments", "type": "agence"}, {"id": "A_FNDA___Fonds_National_de_D_veloppement_A", "label": "FNDA — Fonds National de Développement Agricole", "type": "agence"}, {"id": "A_INRAB___Institut_National_des_Recherches", "label": "INRAB — Institut National des Recherches Agricoles du Bénin", "type": "agence"}, {"id": "A_SoNaMA___Soci_t__Nationale_de_la_M_canis", "label": "SoNaMA — Société Nationale de la Mécanisation Agricole", "type": "agence"}, {"id": "A_ANPS___Agence_Nationale_de_Protection_So", "label": "ANPS — Agence Nationale de Protection Sociale", "type": "agence"}, {"id": "A_ANCQ___ANCQPSE___Agence_Nationale_de_Con", "label": "ANCQ / ANCQPSE — Agence Nationale de Contrôle de Qualité des produits de santé et de l’eau", "type": "agence"}, {"id": "A_AISEM___Agence_des_Infrastructures_Sanit", "label": "AISEM — Agence des Infrastructures Sanitaires, des Équipements et de la Maintenance", "type": "agence"}, {"id": "A_Divers_CHU_et_h_pitaux_d_partementaux__C", "label": "Divers CHU et hôpitaux départementaux (CNHU-HKM, etc.)", "type": "agence"}, {"id": "A_ANAEPMR___Agence_Nationale_d_Approvision", "label": "ANAEPMR — Agence Nationale d’Approvisionnement en Eau Potable en Milieu Rural", "type": "agence"}, {"id": "D_Direction_G_n_rale_des_Hydrocarbures_et_", "label": "Direction Générale des Hydrocarbures et Combustibles Fossiles", "type": "direction"}, {"id": "D_Direction_G_n_rale_des_Mines", "label": "Direction Générale des Mines", "type": "direction"}, {"id": "A_CONTRELEC___Agence_de_Contr_le_des_Insta", "label": "CONTRELEC — Agence de Contrôle des Installations Électriques", "type": "agence"}, {"id": "D_Direction_G_n_rale_de_l_Eau", "label": "Direction Générale de l’Eau", "type": "direction"}, {"id": "D_Direction_G_n_rale_de_l__nergie__DGE_", "label": "Direction Générale de l’Énergie (DGE)", "type": "direction"}, {"id": "D_Direction_G_n_rale_du_Protocole_d__tat_e", "label": "Direction Générale du Protocole d’État et des Conférences (DGPEC)", "type": "direction"}, {"id": "A_ANPE___Agence_Nationale_pour_l_Emploi", "label": "ANPE — Agence Nationale pour l’Emploi", "type": "agence"}, {"id": "A_ADPME___Agence_de_D_veloppement_des_Peti", "label": "ADPME — Agence de Développement des Petites et Moyennes Entreprises", "type": "agence"}, {"id": "A_ABT___Agence_B_ninoise_du_Tourisme", "label": "ABT — Agence Béninoise du Tourisme", "type": "agence"}, {"id": "A_ANSR___Autorit__Nationale_de_S_ret__Radi", "label": "ANSR — Autorité Nationale de Sûreté Radiologique et de Radioprotection", "type": "agence"}, {"id": "A_ABPC___Agence_B_ninoise_de_la_Protection", "label": "ABPC — Agence Béninoise de la Protection Civile", "type": "agence"}, {"id": "P_D_ploiement_Internet_haut_et_tr_s_haut_d", "label": "Déploiement Internet haut et très haut débit (Phase 2)", "type": "projet", "descriptif": "Couverture nationale fibre optique, 4G/5G", "etat": "En cours", "executant": "ASIN + opérateurs (MTN, Moov)", "financeur": null}, {"id": "P_Administration_Intelligente___Smart_Gouv", "label": "Administration Intelligente / Smart Gouv (Phase 2)", "type": "projet", "descriptif": "Dématérialisation services publics, plateformes intégrées", "etat": "En cours", "executant": "ASIN + ministères", "financeur": null}, {"id": "P_D_veloppement_des_usages_et_de_la_confia", "label": "Développement des usages et de la confiance numériques", "type": "projet", "descriptif": "Cybersécurité, services de confiance, e-signature", "etat": "En cours", "executant": "ASIN", "financeur": null}, {"id": "P_Transformation_num_rique_des_collectivit", "label": "Transformation numérique des collectivités locales", "type": "projet", "descriptif": "E-gouvernance au niveau communal/départemental", "etat": "En cours", "executant": "ASIN + MDGL", "financeur": null}, {"id": "P_D_veloppement_du_num_rique_dans_l_enseig", "label": "Développement du numérique dans l’enseignement supérieur", "type": "projet", "descriptif": "Plateformes e-learning, équipements", "etat": "En cours", "executant": "MESRS + Sèmè City", "financeur": null}, {"id": "P__cole_des_M_tiers_du_Num_rique", "label": "École des Métiers du Numérique", "type": "projet", "descriptif": "formations (Bachelor Digitalisation & Data Science)", "etat": "En cours", "executant": "Sèmè City", "financeur": null}, {"id": "HUB_SOC", "label": "Sociétés d'État", "type": "hub_societe"}, {"id": "HUB_INC", "label": "Incubateurs & Accélérateurs", "type": "hub_incubateur"}], "links": [{"source": "M_Minist_re_de_la_Transformation_Digitale_", "target": "A_AGLO___Agence_pour_la_Gestion_de_la_Logi", "type": "tutelle"}, {"source": "M_Minist_re_de_la_Transformation_Digitale_", "target": "A_ANB___Archives_Nationales_du_B_nin", "type": "tutelle"}, {"source": "M_Minist_re_de_la_Transformation_Digitale_", "target": "A_ADSC___Agence_de_D_veloppement_de_S_m__C", "type": "tutelle"}, {"source": "M_Minist_re_de_la_Transformation_Digitale_", "target": "A_ANPT___Agence_Nationale_de_Promotion_des", "type": "tutelle"}, {"source": "M_Minist_re_de_la_Transformation_Digitale_", "target": "A_Direction_de_la_Digitalisation__DD_", "type": "tutelle"}, {"source": "M_Minist_re_de_la_Transformation_Digitale_", "target": "A_INF___Institut_National_de_la_Femme", "type": "tutelle"}, {"source": "M_Minist_re_du_Cadre_de_Vie_et_Transports", "target": "A_ANAT___Agence_Nationale_d_Am_nagement_du", "type": "tutelle"}, {"source": "M_Minist_re_du_Cadre_de_Vie_et_Transports", "target": "D_Direction_G_n_rale_du_Mat_riel_et_de_la_", "type": "direction"}, {"source": "M_Minist_re_du_Cadre_de_Vie_et_Transports", "target": "A_ABE___Agence_B_ninoise_pour_l_Environnem", "type": "tutelle"}, {"source": "M_Minist_re_du_Cadre_de_Vie_et_Transports", "target": "A_ANAC___Agence_Nationale_de_l_Aviation_Ci", "type": "tutelle"}, {"source": "M_Minist_re_du_Cadre_de_Vie_et_Transports", "target": "D_Direction_G_n_rale_de_la_Construction_et", "type": "direction"}, {"source": "M_Minist_re_du_Cadre_de_Vie_et_Transports", "target": "A_ANaTT___Agence_Nationale_des_Transports_", "type": "tutelle"}, {"source": "M_Minist_re_du_Cadre_de_Vie_et_Transports", "target": "A_CENAGREF___Centre_National_pour_la_Gesti", "type": "tutelle"}, {"source": "M_Minist_re_du_Cadre_de_Vie_et_Transports", "target": "D_Direction_G_n_rale_de_l_Environnement_et", "type": "direction"}, {"source": "M_Minist_re_du_Cadre_de_Vie_et_Transports", "target": "A_METEO_BENIN___Agence_Nationale_de_la_M_t", "type": "tutelle"}, {"source": "M_Minist_re_du_Cadre_de_Vie_et_Transports", "target": "D_Direction_G_n_rale_du_D_veloppement_Urba", "type": "direction"}, {"source": "M_Minist_re_de_la_Sant_", "target": "A_ANPS___Agence_Nationale_de_Protection_So", "type": "tutelle"}, {"source": "M_Minist_re_de_la_Sant_", "target": "A_ANCQ___ANCQPSE___Agence_Nationale_de_Con", "type": "tutelle"}, {"source": "M_Minist_re_de_la_Sant_", "target": "A_AISEM___Agence_des_Infrastructures_Sanit", "type": "tutelle"}, {"source": "M_Minist_re_de_la_Sant_", "target": "A_Divers_CHU_et_h_pitaux_d_partementaux__C", "type": "tutelle"}, {"source": "M_Minist_re_des_PME__Promotion_Emploi", "target": "A_ANPE___Agence_Nationale_pour_l_Emploi", "type": "tutelle"}, {"source": "M_Minist_re_des_PME__Promotion_Emploi", "target": "A_ADPME___Agence_de_D_veloppement_des_Peti", "type": "tutelle"}, {"source": "M_Minist_re_du_Tourisme__Commerce_Ext_rieu", "target": "A_ABT___Agence_B_ninoise_du_Tourisme", "type": "tutelle"}, {"source": "M_Minist_re_de_l_Int_rieur_et_S_curit__Pub", "target": "A_ANSR___Autorit__Nationale_de_S_ret__Radi", "type": "tutelle"}, {"source": "M_Minist_re_de_la_Famille_et_Action_Social", "target": "A_ABPC___Agence_B_ninoise_de_la_Protection", "type": "tutelle"}, {"source": "P_D_ploiement_Internet_haut_et_tr_s_haut_d", "target": "A_ASIN___Agence_des_Syst_mes_d_Information", "type": "execute"}, {"source": "P_Administration_Intelligente___Smart_Gouv", "target": "A_ASIN___Agence_des_Syst_mes_d_Information", "type": "execute"}, {"source": "P_D_veloppement_des_usages_et_de_la_confia", "target": "A_ASIN___Agence_des_Syst_mes_d_Information", "type": "execute"}, {"source": "P_Transformation_num_rique_des_collectivit", "target": "A_ASIN___Agence_des_Syst_mes_d_Information", "type": "execute"}, {"source": "P_Transformation_num_rique_des_collectivit", "target": "M_Minist_re_de_la_D_centralisation_et_Gouv", "type": "execute"}, {"source": "P_D_veloppement_du_num_rique_dans_l_enseig", "target": "I_S_m__City", "type": "execute"}, {"source": "P_D_veloppement_du_num_rique_dans_l_enseig", "target": "M_Minist_re_de_l_Enseignement_Sup_rieur_et", "type": "execute"}, {"source": "P__cole_des_M_tiers_du_Num_rique", "target": "I_S_m__City", "type": "execute"}, {"source": "HUB_SOC", "target": "S_SBIN___Soci_t__B_ninoise_d_Infrastructur", "type": "groupe"}, {"source": "HUB_SOC", "target": "S_SBIR___Soci_t__B_ninoise_des_Infrastruct", "type": "groupe"}, {"source": "HUB_SOC", "target": "S_PAC___Port_Autonome_de_Cotonou", "type": "groupe"}, {"source": "HUB_SOC", "target": "S_SAB___Soci_t__des_A_roports_du_B_nin", "type": "groupe"}, {"source": "HUB_SOC", "target": "S_SoPIE_SA___Soci_t__des_Patrimoines_Immob", "type": "groupe"}, {"source": "HUB_SOC", "target": "S_SBEE___Soci_t__B_ninoise_d__nergie__lect", "type": "groupe"}, {"source": "HUB_SOC", "target": "S_SONEB___Soci_t__Nationale_des_Eaux_du_B_", "type": "groupe"}, {"source": "HUB_SOC", "target": "S_SBPE___Soci_t__B_ninoise_de_Production_d", "type": "groupe"}, {"source": "HUB_SOC", "target": "S_SNHB___Soci_t__Nationale_des_Hydrocarbur", "type": "groupe"}, {"source": "HUB_SOC", "target": "S_LNB___Loterie_Nationale_du_B_nin", "type": "groupe"}, {"source": "HUB_SOC", "target": "S_SEGUB___Soci_t__d_Exploitation_du_Guiche", "type": "groupe"}, {"source": "HUB_SOC", "target": "S_LPB_SA___La_Poste_du_B_nin", "type": "groupe"}, {"source": "HUB_SOC", "target": "S_SGDS___Soci_t__de_Gestion_des_D_chets_et", "type": "groupe"}, {"source": "HUB_SOC", "target": "S_SoNaMA___Soci_t__Nationale_de_la_M_canis", "type": "groupe"}, {"source": "HUB_SOC", "target": "S_SOBAA___Soci_t__B_ninoise_des_Am_nagemen", "type": "groupe"}, {"source": "HUB_SOC", "target": "S_SODESEP___Soci_t__de_D_veloppement_des_S", "type": "groupe"}, {"source": "HUB_SOC", "target": "S_SONAB___Soci_t__Nationale_du_Bois", "type": "groupe"}, {"source": "HUB_SOC", "target": "S_SoBAPS___Soci_t__B_ninoise_d_Approvision", "type": "groupe"}, {"source": "HUB_SOC", "target": "S_GDIZ__Zone_Industrielle_de_Glo_Djigb__", "type": "groupe"}, {"source": "HUB_INC", "target": "I_S_m__City", "type": "groupe"}, {"source": "HUB_INC", "target": "I_Foxlabs", "type": "groupe"}, {"source": "HUB_INC", "target": "I_BLO_Lab", "type": "groupe"}, {"source": "HUB_INC", "target": "I_Future_Studio", "type": "groupe"}, {"source": "HUB_INC", "target": "I_229Founders", "type": "groupe"}, {"source": "HUB_INC", "target": "I_MTN_Innovation_Hub", "type": "groupe"}]};
+
+const COL = {
+  ministere:'#7c8cf8', agence:'#2dd4a8', direction:'#f59e0b',
+  societe:'#a78bfa', incubateur:'#fb923c', projet:'#f87171',
+  hub_societe:'#a78bfa', hub_incubateur:'#fb923c'
+};
+const LAB = {
+  ministere:'Ministère', agence:'Agence', direction:'Direction générale',
+  societe:"Société d'État", incubateur:'Incubateur', projet:'Projet digital',
+  hub_societe:"Sociétés d'État", hub_incubateur:'Incubateurs & Accélérateurs'
+};
+const RAD = {
+  ministere:16, agence:9, direction:8, societe:8,
+  incubateur:11, projet:12, hub_societe:18, hub_incubateur:18
+};
+const LINK_DASH = {tutelle:'none', direction:'6,3', execute:'3,3', groupe:'4,2'};
+
+// ══════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════
+let activeType='all', query='', view='graph', sim, zoomB, rootG;
+let highlightIds=null; // Set of highlighted node ids
+
+// ══════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════
+const col=t=>COL[t]||'#4a6080';
+const lab=t=>LAB[t]||t;
+const rad=t=>RAD[t]||8;
+const short=s=>{ if(!s)return'—'; const p=s.split('—'); return p[0].trim(); };
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function visibleNodes(){
+  return G.nodes.filter(n=>{
+    if(n.type==='hub_societe'||n.type==='hub_incubateur'){
+      // show hubs when type is matching or 'all'
+      if(activeType==='societe'&&n.type==='hub_societe') return true;
+      if(activeType==='incubateur'&&n.type==='hub_incubateur') return true;
+      if(activeType==='all') return true;
+      return false;
+    }
+    const tok = activeType==='all'||n.type===activeType;
+    const sq = !query||n.label.toLowerCase().includes(query.toLowerCase());
+    return tok&&sq;
+  });
+}
+
+function visibleLinks(nodeIds){
+  const s=new Set(nodeIds);
+  return G.links.filter(l=>{
+    const si=typeof l.source==='object'?l.source.id:l.source;
+    const ti=typeof l.target==='object'?l.target.id:l.target;
+    return s.has(si)&&s.has(ti);
+  });
+}
+
+function getConns(id){
+  const out=[],inc=[];
+  G.links.forEach(l=>{
+    const si=typeof l.source==='object'?l.source.id:l.source;
+    const ti=typeof l.target==='object'?l.target.id:l.target;
+    if(si===id){const n=G.nodes.find(x=>x.id===ti);if(n&&n.type!=='hub_societe'&&n.type!=='hub_incubateur')out.push({n,t:l.type});}
+    if(ti===id){const n=G.nodes.find(x=>x.id===si);if(n&&n.type!=='hub_societe'&&n.type!=='hub_incubateur')inc.push({n,t:l.type});}
+  });
+  return{out,inc};
+}
+
+// ══════════════════════════════════════════════
+// COUNTS
+// ══════════════════════════════════════════════
+function updateCounts(){
+  const real=G.nodes.filter(n=>!n.type.startsWith('hub'));
+  document.getElementById('cnt-all').textContent=real.length;
+  ['ministere','agence','direction','societe','incubateur','projet'].forEach(t=>{
+    const el=document.getElementById('cnt-'+t[0]);
+    if(el) el.textContent=real.filter(n=>n.type===t).length;
+  });
+  document.getElementById('lm').textContent=real.filter(n=>n.type==='ministere').length;
+  document.getElementById('la').textContent=real.filter(n=>n.type==='agence').length;
+  document.getElementById('ld').textContent=real.filter(n=>n.type==='direction').length;
+  document.getElementById('ls').textContent=real.filter(n=>n.type==='societe').length;
+  document.getElementById('li').textContent=real.filter(n=>n.type==='incubateur').length;
+  document.getElementById('lp').textContent=real.filter(n=>n.type==='projet').length;
+}
+
+// ══════════════════════════════════════════════
+// MINISTRY LIST (sidebar)
+// ══════════════════════════════════════════════
+function buildMinList(){
+  const list=document.getElementById('min-list');
+  const mins=G.nodes.filter(n=>n.type==='ministere').sort((a,b)=>a.label.localeCompare(b.label));
+  list.innerHTML=mins.map(m=>{
+    const s=m.label.replace(/^Minist[eè]re\s+/i,'').replace(/^de\s+la?\s+/i,'').replace(/^des\s+/i,'');
+    return`<div class="mn-item" data-id="${m.id}" title="${m.label}">${s}</div>`;
+  }).join('');
+  list.querySelectorAll('.mn-item').forEach(el=>{
+    el.addEventListener('click',()=>{
+      const node=G.nodes.find(n=>n.id===el.dataset.id);
+      if(node){
+        list.querySelectorAll('.mn-item').forEach(e=>e.classList.remove('hi'));
+        el.classList.add('hi');
+        openPanel(node);
+        // highlight in graph
+        focusNode(node.id);
+      }
+    });
+  });
+}
+
+// ══════════════════════════════════════════════
+// GRAPH
+// ══════════════════════════════════════════════
+let nodeGrp, linkSel, labelSel;
+
+function initGraph(){
+  const svg=d3.select('#gsvg');
+  svg.selectAll('*').remove();
+  const W=document.getElementById('gv').clientWidth;
+  const H=document.getElementById('gv').clientHeight;
+
+  const defs=svg.append('defs');
+
+  // glow filter
+  ['m','a','d','s','i','p','hs','hi'].forEach(id=>{
+    const f=defs.append('filter').attr('id','gl-'+id).attr('x','-50%').attr('y','-50%').attr('width','200%').attr('height','200%');
+    f.append('feGaussianBlur').attr('in','SourceGraphic').attr('stdDeviation','4').attr('result','blur');
+    const fm=f.append('feMerge');
+    fm.append('feMergeNode').attr('in','blur');
+    fm.append('feMergeNode').attr('in','SourceGraphic');
+  });
+
+  // bg grid
+  const pat=defs.append('pattern').attr('id','grid').attr('width',50).attr('height',50).attr('patternUnits','userSpaceOnUse');
+  pat.append('path').attr('d','M 50 0 L 0 0 0 50').attr('fill','none').attr('stroke','#0e1827').attr('stroke-width','1');
+  svg.append('rect').attr('width','100%').attr('height','100%').attr('fill','url(#grid)');
+
+  rootG=svg.append('g');
+  zoomB=d3.zoom().scaleExtent([.08,4]).on('zoom',e=>rootG.attr('transform',e.transform));
+  svg.call(zoomB);
+
+  drawGraph(W,H);
+}
+
+function drawGraph(W,H){
+  if(!rootG) return;
+  const gc=document.getElementById('gv');
+  const w=W||gc.clientWidth, h=H||gc.clientHeight;
+  const nodes=visibleNodes().map(n=>({...n}));
+  const links=visibleLinks(nodes.map(n=>n.id));
+
+  document.getElementById('sn').textContent=nodes.filter(n=>!n.type.startsWith('hub')).length;
+  document.getElementById('sl').textContent=links.filter(l=>l.type!=='groupe').length;
+
+  rootG.selectAll('*').remove();
+
+  // ── Links ──────────────────────────────────
+  linkSel=rootG.append('g').selectAll('line').data(links).join('line')
+    .attr('stroke', l=> l.type==='tutelle'?'#1e4a7a':
+                        l.type==='direction'?'#5a4500':
+                        l.type==='execute'?'#4a1a2a':
+                        '#1a3040')
+    .attr('stroke-width', l=>l.type==='tutelle'?1.5:l.type==='execute'?1.2:1)
+    .attr('stroke-dasharray', l=>LINK_DASH[l.type]||'none')
+    .attr('stroke-opacity',.7);
+
+  // ── Node groups ────────────────────────────
+  nodeGrp=rootG.append('g').selectAll('g').data(nodes).join('g')
+    .attr('class','ng')
+    .style('cursor','pointer')
+    .call(d3.drag().on('start',ds).on('drag',dd).on('end',de))
+    .on('click',(e,d)=>{e.stopPropagation();if(!d.type.startsWith('hub'))openPanel(d);})
+    .on('mouseenter',(e,d)=>showTip(e,d))
+    .on('mousemove',moveTip)
+    .on('mouseleave',hideTip);
+
+  // outer glow ring (shown on hover / highlight)
+  nodeGrp.append('circle')
+    .attr('class','gring')
+    .attr('r',d=>rad(d.type)+6)
+    .attr('fill','none')
+    .attr('stroke',d=>col(d.type))
+    .attr('stroke-width',1.5)
+    .attr('opacity',0);
+
+  // main circle
+  nodeGrp.append('circle')
+    .attr('class','mc')
+    .attr('r',d=>rad(d.type))
+    .attr('fill',d=>col(d.type))
+    .attr('fill-opacity',d=>d.type.startsWith('hub')?.25:.8)
+    .attr('stroke',d=>col(d.type))
+    .attr('stroke-width',d=>d.type.startsWith('hub')?2:1.5)
+    .attr('stroke-opacity',d=>d.type.startsWith('hub')?.9:.4);
+
+  // hub dashed ring
+  nodeGrp.filter(d=>d.type.startsWith('hub')).append('circle')
+    .attr('r',d=>rad(d.type)+8)
+    .attr('fill','none')
+    .attr('stroke',d=>col(d.type))
+    .attr('stroke-width',1)
+    .attr('stroke-dasharray','4,3')
+    .attr('stroke-opacity',.4);
+
+  // inner letter for ministère, projet, hub
+  nodeGrp.filter(d=>d.type==='ministere'||d.type==='projet'||d.type.startsWith('hub'))
+    .append('text').attr('text-anchor','middle').attr('dy','.35em')
+    .style('font-size',d=>d.type.startsWith('hub')?'7px':'8px')
+    .style('font-weight','700').style('fill','#0a0e1a').style('pointer-events','none')
+    .text(d=>d.type==='ministere'?'M':d.type==='projet'?'P':d.type.startsWith('hub')?'G':'');
+
+  // pulsing ring for projets
+  nodeGrp.filter(d=>d.type==='projet').append('circle')
+    .attr('class','pulse')
+    .attr('r',d=>rad(d.type)+3)
+    .attr('fill','none').attr('stroke',d=>col(d.type))
+    .attr('stroke-width',1).attr('stroke-opacity',.5);
+
+  // Labels for key types
+  labelSel=rootG.append('g').selectAll('text')
+    .data(nodes.filter(n=>n.type==='ministere'||n.type==='hub_societe'||n.type==='hub_incubateur'||n.type==='incubateur'||n.type==='projet'))
+    .join('text')
+    .attr('text-anchor','middle')
+    .attr('dy',d=>rad(d.type)+14)
+    .style('font-size','9px')
+    .style('fill','#6a8aaa')
+    .style('pointer-events','none')
+    .style('font-weight',d=>d.type==='ministere'?'600':'400')
+    .text(d=>{
+      const s=short(d.label);
+      const mx=d.type==='ministere'?26:22;
+      return s.length>mx?s.slice(0,mx)+'…':s;
+    });
+
+  // ── Simulation ────────────────────────────
+  if(sim) sim.stop();
+  sim=d3.forceSimulation(nodes)
+    .force('link',d3.forceLink(links).id(d=>d.id)
+      .distance(l=>{ 
+        const st=typeof l.source==='object'?l.source.type:'';
+        const tt=typeof l.target==='object'?l.target.type:'';
+        if(l.type==='groupe') return 70;
+        if(st==='ministere'||tt==='ministere') return 100;
+        return 65;
+      }).strength(l=>l.type==='groupe'?.4:l.type==='tutelle'?.7:.5))
+    .force('charge',d3.forceManyBody().strength(d=>
+      d.type==='ministere'?-500:d.type.startsWith('hub')?-400:-200))
+    .force('center',d3.forceCenter(w/2,h/2))
+    .force('collide',d3.forceCollide().radius(d=>rad(d.type)+15).strength(.7))
+    .on('tick',tick);
+
+  function tick(){
+    linkSel
+      .attr('x1',d=>d.source.x).attr('y1',d=>d.source.y)
+      .attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);
+    nodeGrp.attr('transform',d=>`translate(${d.x},${d.y})`);
+    if(labelSel){
+      const nm={};nodes.forEach(n=>nm[n.id]=n);
+      labelSel.attr('x',d=>(nm[d.id]||d).x||0).attr('y',d=>(nm[d.id]||d).y||0);
+    }
+  }
+
+  // Pulse animation
+  (function pulse(){
+    rootG.selectAll('.pulse')
+      .transition().duration(1400).ease(d3.easeSinInOut)
+      .attr('r',d=>rad(d.type)+8).attr('stroke-opacity',0)
+      .transition().duration(0).attr('r',d=>rad(d.type)+3).attr('stroke-opacity',.5)
+      .on('end',pulse);
+  })();
+}
+
+// highlight
+function focusNode(id){
+  if(!nodeGrp) return;
+  // find neighbours
+  const nbrs=new Set([id]);
+  G.links.forEach(l=>{
+    const si=typeof l.source==='object'?l.source.id:l.source;
+    const ti=typeof l.target==='object'?l.target.id:l.target;
+    if(si===id) nbrs.add(ti);
+    if(ti===id) nbrs.add(si);
+  });
+  nodeGrp.selectAll('.mc').attr('fill-opacity',d=>nbrs.has(d.id)?.9:.12);
+  nodeGrp.selectAll('.gring').attr('opacity',d=>d.id===id?.9:0);
+  linkSel && linkSel.attr('stroke-opacity',l=>{
+    const si=typeof l.source==='object'?l.source.id:l.source;
+    const ti=typeof l.target==='object'?l.target.id:l.target;
+    return (si===id||ti===id)?.95:.06;
+  });
+  labelSel && labelSel.attr('opacity',d=>nbrs.has(d.id)?1:.2);
+}
+function resetFocus(){
+  if(!nodeGrp) return;
+  nodeGrp.selectAll('.mc').attr('fill-opacity',d=>d.type.startsWith('hub')?.25:.8);
+  nodeGrp.selectAll('.gring').attr('opacity',0);
+  linkSel && linkSel.attr('stroke-opacity',.7);
+  labelSel && labelSel.attr('opacity',1);
+  document.getElementById('min-list').querySelectorAll('.mn-item').forEach(e=>e.classList.remove('hi'));
+}
+
+document.getElementById('gsvg').addEventListener('click',resetFocus);
+
+// drag
+function ds(e,d){if(!e.active)sim.alphaTarget(.3).restart();d.fx=d.x;d.fy=d.y}
+function dd(e,d){d.fx=e.x;d.fy=e.y}
+function de(e,d){if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null}
+
+// ══════════════════════════════════════════════
+// TOOLTIP
+// ══════════════════════════════════════════════
+const tip=document.getElementById('tip');
+function showTip(e,d){
+  if(d.type.startsWith('hub')){
+    tip.innerHTML=`<div class="tip-type" style="color:${col(d.type)}">${lab(d.type)}</div><div class="tip-name">${d.label}</div>`;
+  } else {
+    tip.innerHTML=`
+      <div class="tip-type" style="color:${col(d.type)}">${lab(d.type)}</div>
+      <div class="tip-name">${short(d.label)}</div>
+      ${d.ministre?`<div class="tip-sub">👤 ${d.ministre}</div>`:''}
+      ${d.etat?`<div class="tip-sub" style="color:#fbbf24">● ${d.etat}</div>`:''}
+      ${d.executant?`<div class="tip-sub">⚙ ${d.executant}</div>`:''}`;
+  }
+  tip.style.opacity='1';moveTip(e);
+}
+function moveTip(e){
+  const r=document.getElementById('gv').getBoundingClientRect();
+  let x=e.clientX-r.left+16,y=e.clientY-r.top-12;
+  if(x+250>r.width)x=e.clientX-r.left-255;
+  tip.style.left=x+'px';tip.style.top=y+'px';
+}
+function hideTip(){tip.style.opacity='0'}
+
+// ══════════════════════════════════════════════
+// ZOOM
+// ══════════════════════════════════════════════
+document.getElementById('zi').onclick=()=>d3.select('#gsvg').transition().call(zoomB.scaleBy,1.45);
+document.getElementById('zo').onclick=()=>d3.select('#gsvg').transition().call(zoomB.scaleBy,.7);
+document.getElementById('zf').onclick=()=>{
+  const gc=document.getElementById('gv');
+  d3.select('#gsvg').transition().call(zoomB.transform,
+    d3.zoomIdentity.translate(gc.clientWidth/2,gc.clientHeight/2).scale(.55).translate(-gc.clientWidth/2,-gc.clientHeight/2));
+};
+
+// ══════════════════════════════════════════════
+// DETAIL PANEL
+// ══════════════════════════════════════════════
+function openPanel(node){
+  const c=col(node.type);
+  document.getElementById('dp-badge').innerHTML=`<span style="background:${c}18;color:${c}">● ${lab(node.type)}</span>`;
+  document.getElementById('dp-title').textContent=node.label;
+
+  const{out,inc}=getConns(node.id);
+  let h='';
+
+  const props=[];
+  if(node.ministre) props.push(['Ministre / Responsable',node.ministre]);
+  if(node.dsi) props.push(['DSI',node.dsi]);
+  if(node.sg) props.push(['Secrétaire général',node.sg]);
+  if(node.descriptif) props.push(['Descriptif',node.descriptif]);
+  if(node.etat){
+    const cls=node.etat.toLowerCase().includes('cours')?'st-cours':node.etat.toLowerCase().includes('termin')?'st-ok':'st-def';
+    props.push(['État',`<span class="st-badge ${cls}">● ${esc(node.etat)}</span>`]);
+  }
+  if(node.executant) props.push(['Exécutant',esc(node.executant)]);
+  if(node.financeur) props.push(['Financeur',esc(node.financeur)]);
+
+  if(props.length===0) h+=`<div class="prop"><div class="prop-val prop-empty">Aucun détail disponible.</div></div>`;
+  props.forEach(([l,v])=>{
+    h+=`<div class="prop"><div class="prop-lbl">${l}</div><div class="prop-val">${v}</div></div>`;
+  });
+
+  if(inc.length){
+    h+=`<div class="conn-sec"><div class="conn-lbl">↑ Rattaché à (${inc.length})</div><div class="chips">`;
+    inc.forEach(({n:cn})=>{
+      h+=`<span class="chip" onclick="openPanelById('${cn.id}')"><span class="chip-dot" style="background:${col(cn.type)}"></span><span class="chip-txt">${short(cn.label)}</span></span>`;
+    });
+    h+='</div></div>';
+  }
+  if(out.length){
+    h+=`<div class="conn-sec" style="margin-top:14px"><div class="conn-lbl">↓ Entités liées (${out.length})</div><div class="chips">`;
+    out.forEach(({n:cn,t})=>{
+      const typeIcon=t==='tutelle'?'⚓':t==='direction'?'📋':t==='execute'?'⚙':'•';
+      h+=`<span class="chip" onclick="openPanelById('${cn.id}')"><span class="chip-dot" style="background:${col(cn.type)}"></span><span class="chip-txt">${typeIcon} ${short(cn.label)}</span></span>`;
+    });
+    h+='</div></div>';
+  }
+
+  document.getElementById('dpb').innerHTML=h;
+  document.getElementById('dp').classList.add('open');
+  document.getElementById('back').classList.add('on');
+  focusNode(node.id);
+}
+window.openPanelById=id=>{
+  const n=G.nodes.find(x=>x.id===id);
+  if(n)openPanel(n);
+};
+function closePanel(){
+  document.getElementById('dp').classList.remove('open');
+  document.getElementById('back').classList.remove('on');
+  resetFocus();
+}
+document.getElementById('dpc').onclick=closePanel;
+document.getElementById('back').onclick=closePanel;
+
+// ══════════════════════════════════════════════
+// LIST VIEW
+// ══════════════════════════════════════════════
+function renderList(){
+  const ns=visibleNodes().filter(n=>!n.type.startsWith('hub'));
+  document.getElementById('lgrid').innerHTML=ns.map(n=>{
+    const c=col(n.type);
+    const name=n.label.length>80?n.label.slice(0,80)+'…':n.label;
+    const meta=n.ministre||n.etat||n.executant||'';
+    return`<div class="lcard" onclick="openPanel(${JSON.stringify(n).replace(/"/g,'&quot;')})">
+      <div class="lc-type" style="color:${c}"><span class="lc-dot" style="background:${c}"></span>${lab(n.type)}</div>
+      <div class="lc-name">${esc(name)}</div>
+      ${meta?`<div class="lc-meta">${esc(meta)}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════
+// FILTERS & SEARCH
+// ══════════════════════════════════════════════
+document.querySelectorAll('.flt').forEach(el=>{
+  el.addEventListener('click',()=>{
+    document.querySelectorAll('.flt').forEach(f=>f.classList.remove('on'));
+    el.classList.add('on');
+    activeType=el.dataset.t;
+    refresh();
+  });
+});
+document.getElementById('srch').addEventListener('input',e=>{
+  query=e.target.value;refresh();
+});
+
+function refresh(){
+  const lbl=activeType==='all'?'Toutes les entités':lab(activeType)+'s';
+  document.getElementById('tbl').textContent=lbl+(query?` — "${query}"`:'');
+  const cnt=visibleNodes().filter(n=>!n.type.startsWith('hub')).length;
+  document.getElementById('tbb').textContent=cnt+' résultats';
+  if(view==='graph') drawGraph();
+  else renderList();
+}
+
+// ══════════════════════════════════════════════
+// VIEW TOGGLE
+// ══════════════════════════════════════════════
+document.getElementById('vg').addEventListener('click',()=>{
+  view='graph';
+  document.getElementById('vg').classList.add('on');
+  document.getElementById('vl').classList.remove('on');
+  document.getElementById('gv').style.display='block';
+  document.getElementById('lv').classList.remove('on');
+  drawGraph();
+});
+document.getElementById('vl').addEventListener('click',()=>{
+  view='list';
+  document.getElementById('vl').classList.add('on');
+  document.getElementById('vg').classList.remove('on');
+  document.getElementById('gv').style.display='none';
+  document.getElementById('lv').classList.add('on');
+  renderList();
+});
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+updateCounts();
+buildMinList();
+initGraph();
+const cnt=visibleNodes().filter(n=>!n.type.startsWith('hub')).length;
+document.getElementById('tbb').textContent=cnt+' entités';
+</script>
+</body>
+</html>

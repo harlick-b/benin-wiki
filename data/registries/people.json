@@ -1,0 +1,42 @@
+{
+  "registry_type": "people",
+  "description": "Registry for public people whose official or semi-official communications may produce strategic signals.",
+  "entry_schema": {
+    "id": "",
+    "name": "",
+    "role": "",
+    "linked_actor_id": "",
+    "person_type": "minister | dg | agency_leader | cabinet_member | adviser | project_coordinator | spokesperson | other",
+    "public_accounts": [],
+    "monitoring_priority": "critical | high | medium | low",
+    "verification_status": "pending | verified | rejected | outdated",
+    "source_classification": "",
+    "sensitivity": "",
+    "notes": ""
+  },
+  "allowed_values": {
+    "person_type": [
+      "minister",
+      "dg",
+      "agency_leader",
+      "cabinet_member",
+      "adviser",
+      "project_coordinator",
+      "spokesperson",
+      "other"
+    ],
+    "monitoring_priority": [
+      "critical",
+      "high",
+      "medium",
+      "low"
+    ],
+    "verification_status": [
+      "pending",
+      "verified",
+      "rejected",
+      "outdated"
+    ]
+  },
+  "items": []
+}

@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cactuce.local/benin-gov-wiki/schemas/opportunity.schema.json",
+  "title": "Opportunity",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "id",
+    "title",
+    "entity_type",
+    "country",
+    "source_classification",
+    "sensitivity",
+    "verification_status",
+    "internal_authority_status",
+    "public_verification_status",
+    "created_from",
+    "created_at",
+    "updated_at",
+    "public_reuse",
+    "relevance_to_cactuce",
+    "urgency",
+    "confidence",
+    "mapped_capabilities",
+    "next_action",
+    "lifecycle_status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entity_type": {
+      "const": "opportunity"
+    },
+    "country": {
+      "const": "Benin"
+    },
+    "source_classification": {
+      "type": "string",
+      "enum": [
+        "PUBLIC_SOURCE",
+        "EARLY_SIGNAL",
+        "INTERNAL_CONTEXT",
+        "INTERNAL_ANALYSIS",
+        "CONFIDENTIAL_CACTUCE",
+        "RESTRICTED"
+      ]
+    },
+    "sensitivity": {
+      "type": "string",
+      "enum": [
+        "PUBLIC",
+        "INTERNAL_ANALYSIS",
+        "CONFIDENTIAL_CACTUCE",
+        "RESTRICTED"
+      ]
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "partially_verified",
+        "verified",
+        "outdated",
+        "rejected"
+      ]
+    },
+    "internal_authority_status": {
+      "type": "string",
+      "enum": [
+        "accepted_current_by_project_owner",
+        "internal_working_assumption",
+        "needs_internal_review",
+        "superseded",
+        "rejected"
+      ]
+    },
+    "public_verification_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "partially_verified",
+        "verified",
+        "outdated",
+        "rejected"
+      ]
+    },
+    "created_from": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": "string"
+    },
+    "public_reuse": {
+      "type": "string",
+      "enum": [
+        "allowed",
+        "allowed_with_review",
+        "forbidden_until_verified",
+        "forbidden_until_publicly_verified",
+        "forbidden_confidential"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "relevance_to_cactuce": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "urgency": {
+      "type": "string",
+      "enum": [
+        "immediate",
+        "soon",
+        "long_term",
+        "historical"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "confirmed",
+        "probable",
+        "weak"
+      ]
+    },
+    "mapped_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_action": {
+      "type": "string"
+    },
+    "lifecycle_status": {
+      "type": "string",
+      "enum": [
+        "detected",
+        "under_review",
+        "qualified",
+        "proposal_candidate",
+        "contact_strategy",
+        "dismissed",
+        "expired",
+        "won",
+        "lost"
+      ]
+    },
+    "related_actors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "related_signals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

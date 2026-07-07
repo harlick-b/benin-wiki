@@ -1,0 +1,292 @@
+[
+  {
+    "source": "M_Minist_re_de_la_Transformation_Digitale_",
+    "target": "A_AGLO___Agence_pour_la_Gestion_de_la_Logi",
+    "type": "tutelle"
+  },
+  {
+    "source": "M_Minist_re_de_la_Transformation_Digitale_",
+    "target": "A_ANB___Archives_Nationales_du_B_nin",
+    "type": "tutelle"
+  },
+  {
+    "source": "M_Minist_re_de_la_Transformation_Digitale_",
+    "target": "A_ADSC___Agence_de_D_veloppement_de_S_m__C",
+    "type": "tutelle"
+  },
+  {
+    "source": "M_Minist_re_de_la_Transformation_Digitale_",
+    "target": "A_ANPT___Agence_Nationale_de_Promotion_des",
+    "type": "tutelle"
+  },
+  {
+    "source": "M_Minist_re_de_la_Transformation_Digitale_",
+    "target": "A_Direction_de_la_Digitalisation__DD_",
+    "type": "tutelle"
+  },
+  {
+    "source": "M_Minist_re_de_la_Transformation_Digitale_",
+    "target": "A_INF___Institut_National_de_la_Femme",
+    "type": "tutelle"
+  },
+  {
+    "source": "M_Minist_re_du_Cadre_de_Vie_et_Transports",
+    "target": "A_ANAT___Agence_Nationale_d_Am_nagement_du",
+    "type": "tutelle"
+  },
+  {
+    "source": "M_Minist_re_du_Cadre_de_Vie_et_Transports",
+    "target": "D_Direction_G_n_rale_du_Mat_riel_et_de_la_",
+    "type": "direction"
+  },
+  {
+    "source": "M_Minist_re_du_Cadre_de_Vie_et_Transports",
+    "target": "A_ABE___Agence_B_ninoise_pour_l_Environnem",
+    "type": "tutelle"
+  },
+  {
+    "source": "M_Minist_re_du_Cadre_de_Vie_et_Transports",
+    "target": "A_ANAC___Agence_Nationale_de_l_Aviation_Ci",
+    "type": "tutelle"
+  },
+  {
+    "source": "M_Minist_re_du_Cadre_de_Vie_et_Transports",
+    "target": "D_Direction_G_n_rale_de_la_Construction_et",
+    "type": "direction"
+  },
+  {
+    "source": "M_Minist_re_du_Cadre_de_Vie_et_Transports",
+    "target": "A_ANaTT___Agence_Nationale_des_Transports_",
+    "type": "tutelle"
+  },
+  {
+    "source": "M_Minist_re_du_Cadre_de_Vie_et_Transports",
+    "target": "A_CENAGREF___Centre_National_pour_la_Gesti",
+    "type": "tutelle"
+  },
+  {
+    "source": "M_Minist_re_du_Cadre_de_Vie_et_Transports",
+    "target": "D_Direction_G_n_rale_de_l_Environnement_et",
+    "type": "direction"
+  },
+  {
+    "source": "M_Minist_re_du_Cadre_de_Vie_et_Transports",
+    "target": "A_METEO_BENIN___Agence_Nationale_de_la_M_t",
+    "type": "tutelle"
+  },
+  {
+    "source": "M_Minist_re_du_Cadre_de_Vie_et_Transports",
+    "target": "D_Direction_G_n_rale_du_D_veloppement_Urba",
+    "type": "direction"
+  },
+  {
+    "source": "M_Minist_re_de_la_Sant_",
+    "target": "A_ANPS___Agence_Nationale_de_Protection_So",
+    "type": "tutelle"
+  },
+  {
+    "source": "M_Minist_re_de_la_Sant_",
+    "target": "A_ANCQ___ANCQPSE___Agence_Nationale_de_Con",
+    "type": "tutelle"
+  },
+  {
+    "source": "M_Minist_re_de_la_Sant_",
+    "target": "A_AISEM___Agence_des_Infrastructures_Sanit",
+    "type": "tutelle"
+  },
+  {
+    "source": "M_Minist_re_de_la_Sant_",
+    "target": "A_Divers_CHU_et_h_pitaux_d_partementaux__C",
+    "type": "tutelle"
+  },
+  {
+    "source": "M_Minist_re_des_PME__Promotion_Emploi",
+    "target": "A_ANPE___Agence_Nationale_pour_l_Emploi",
+    "type": "tutelle"
+  },
+  {
+    "source": "M_Minist_re_des_PME__Promotion_Emploi",
+    "target": "A_ADPME___Agence_de_D_veloppement_des_Peti",
+    "type": "tutelle"
+  },
+  {
+    "source": "M_Minist_re_du_Tourisme__Commerce_Ext_rieu",
+    "target": "A_ABT___Agence_B_ninoise_du_Tourisme",
+    "type": "tutelle"
+  },
+  {
+    "source": "M_Minist_re_de_l_Int_rieur_et_S_curit__Pub",
+    "target": "A_ANSR___Autorit__Nationale_de_S_ret__Radi",
+    "type": "tutelle"
+  },
+  {
+    "source": "M_Minist_re_de_la_Famille_et_Action_Social",
+    "target": "A_ABPC___Agence_B_ninoise_de_la_Protection",
+    "type": "tutelle"
+  },
+  {
+    "source": "P_D_ploiement_Internet_haut_et_tr_s_haut_d",
+    "target": "A_ASIN___Agence_des_Syst_mes_d_Information",
+    "type": "execute"
+  },
+  {
+    "source": "P_Administration_Intelligente___Smart_Gouv",
+    "target": "A_ASIN___Agence_des_Syst_mes_d_Information",
+    "type": "execute"
+  },
+  {
+    "source": "P_D_veloppement_des_usages_et_de_la_confia",
+    "target": "A_ASIN___Agence_des_Syst_mes_d_Information",
+    "type": "execute"
+  },
+  {
+    "source": "P_Transformation_num_rique_des_collectivit",
+    "target": "A_ASIN___Agence_des_Syst_mes_d_Information",
+    "type": "execute"
+  },
+  {
+    "source": "P_Transformation_num_rique_des_collectivit",
+    "target": "M_Minist_re_de_la_D_centralisation_et_Gouv",
+    "type": "execute"
+  },
+  {
+    "source": "P_D_veloppement_du_num_rique_dans_l_enseig",
+    "target": "I_S_m__City",
+    "type": "execute"
+  },
+  {
+    "source": "P_D_veloppement_du_num_rique_dans_l_enseig",
+    "target": "M_Minist_re_de_l_Enseignement_Sup_rieur_et",
+    "type": "execute"
+  },
+  {
+    "source": "P__cole_des_M_tiers_du_Num_rique",
+    "target": "I_S_m__City",
+    "type": "execute"
+  },
+  {
+    "source": "HUB_SOC",
+    "target": "S_SBIN___Soci_t__B_ninoise_d_Infrastructur",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_SOC",
+    "target": "S_SBIR___Soci_t__B_ninoise_des_Infrastruct",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_SOC",
+    "target": "S_PAC___Port_Autonome_de_Cotonou",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_SOC",
+    "target": "S_SAB___Soci_t__des_A_roports_du_B_nin",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_SOC",
+    "target": "S_SoPIE_SA___Soci_t__des_Patrimoines_Immob",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_SOC",
+    "target": "S_SBEE___Soci_t__B_ninoise_d__nergie__lect",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_SOC",
+    "target": "S_SONEB___Soci_t__Nationale_des_Eaux_du_B_",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_SOC",
+    "target": "S_SBPE___Soci_t__B_ninoise_de_Production_d",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_SOC",
+    "target": "S_SNHB___Soci_t__Nationale_des_Hydrocarbur",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_SOC",
+    "target": "S_LNB___Loterie_Nationale_du_B_nin",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_SOC",
+    "target": "S_SEGUB___Soci_t__d_Exploitation_du_Guiche",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_SOC",
+    "target": "S_LPB_SA___La_Poste_du_B_nin",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_SOC",
+    "target": "S_SGDS___Soci_t__de_Gestion_des_D_chets_et",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_SOC",
+    "target": "S_SoNaMA___Soci_t__Nationale_de_la_M_canis",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_SOC",
+    "target": "S_SOBAA___Soci_t__B_ninoise_des_Am_nagemen",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_SOC",
+    "target": "S_SODESEP___Soci_t__de_D_veloppement_des_S",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_SOC",
+    "target": "S_SONAB___Soci_t__Nationale_du_Bois",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_SOC",
+    "target": "S_SoBAPS___Soci_t__B_ninoise_d_Approvision",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_SOC",
+    "target": "S_GDIZ__Zone_Industrielle_de_Glo_Djigb__",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_INC",
+    "target": "I_S_m__City",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_INC",
+    "target": "I_Foxlabs",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_INC",
+    "target": "I_BLO_Lab",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_INC",
+    "target": "I_Future_Studio",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_INC",
+    "target": "I_229Founders",
+    "type": "groupe"
+  },
+  {
+    "source": "HUB_INC",
+    "target": "I_MTN_Innovation_Hub",
+    "type": "groupe"
+  }
+]
