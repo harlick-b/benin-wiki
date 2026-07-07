@@ -12,10 +12,16 @@ Start here:
 - [Operating Doctrine](docs/OPERATING_DOCTRINE.md)
 - [Data Model](docs/DATA_MODEL.md)
 
+Agent guidance:
+
+- [AGENTS.md](AGENTS.md) defines current agent operating rules and skill routing.
+- [CONTEXT.md](CONTEXT.md) stores durable project/domain memory.
+- [DESIGN.md](DESIGN.md) stores design and content-structure guidance.
+
 Core doctrine:
 
-- `datawarehouse_v2.html` is internal authoritative truth for Cactuce work.
+- `datawarehouse_v2.html` is internal working authority for Cactuce work.
 - Public or external reuse still requires evidence-backed verification.
 - Internal authority and public verification are tracked separately.
 - Scrapers and fact-check scripts must never write directly into compiled wiki pages.
-- Seed-derived claims default to internal authoritative and public verification pending.
+- Seed-derived claims default to internal working authority and public verification pending.

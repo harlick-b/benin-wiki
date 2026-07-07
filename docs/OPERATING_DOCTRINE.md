@@ -8,7 +8,7 @@ Internal authority answers: "Can Cactuce use this as working knowledge?"
 
 Public verification answers: "Can this be reused externally as a sourced public claim?"
 
-This doctrine supersedes the original prompt-pack wording that seed data is "not verified truth." Under the revised rule, `datawarehouse_v2.html` is internally authoritative truth for Cactuce work, but it is not public verified evidence until fact-checked.
+This doctrine supersedes the original prompt-pack wording that seed data is "not verified truth." Under the revised rule, `datawarehouse_v2.html` is internal working authority for Cactuce work, but it is not public verified evidence until fact-checked.
 
 Seed-derived records from `datawarehouse_v2.html` default to:
 
@@ -33,7 +33,7 @@ created_from: raw/internal/seed-maps/datawarehouse_v2.html
 - Every interpretation must be explicitly labeled as interpretation.
 - Every opportunity must map to at least one Cactuce capability.
 - Cactuce internal references must not be mixed with public evidence.
-- Internal seed truth can guide internal work immediately.
+- Seed data can guide internal work immediately as internal working authority.
 - Public or external reuse requires verified evidence.
 - Scrapers, extractors, and fact-check scripts write raw or structured outputs only.
 - LLM/human review is required before compiled wiki updates.

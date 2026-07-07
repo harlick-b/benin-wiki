@@ -25,6 +25,6 @@ The wiki is used to:
 
 ## Seed Data
 
-`datawarehouse_v2.html` is treated as internal authoritative truth for Cactuce work. It can drive internal actor mapping, prioritization, opportunity discovery, and wiki content.
+`datawarehouse_v2.html` is treated as internal working authority for Cactuce work. It can drive internal actor mapping, prioritization, opportunity discovery, and wiki content.
 
 The seed file is not public evidence by itself. Seed-derived public claims require separate evidence-backed verification before external reuse.

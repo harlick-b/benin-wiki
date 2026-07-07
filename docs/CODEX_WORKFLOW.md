@@ -18,7 +18,7 @@ Before modifying files:
 
 ## Seed Handling
 
-`datawarehouse_v2.html` is internal authoritative truth for Cactuce work. It is stored at:
+`datawarehouse_v2.html` is internal working authority for Cactuce work. It is stored at:
 
 ```text
 raw/internal/seed-maps/datawarehouse_v2.html
@@ -39,7 +39,7 @@ wiki/00-index/seed-map-index.md
 
 Seed extraction must not create per-actor Markdown pages, scrape the web, browse external sites, call APIs, or perform online verification.
 
-Seed-derived facts are internal authoritative truth for Cactuce work, but public verification remains pending until a later fact-check phase.
+Seed-derived facts are internal working context for Cactuce work, but public verification remains pending until a later fact-check phase.
 
 ## Later Verification Workflow
 

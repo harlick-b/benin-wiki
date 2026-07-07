@@ -1,10 +1,11 @@
 # Scraping Policy
 
-Scraping is not implemented in Phase 1.
+The scraper framework exists, but the approved target allowlist starts empty and no live crawling occurs by default.
 
 ## Rules
 
 - Do not scrape unless a later phase explicitly asks for it.
+- Collectors may run live only against enabled, approved targets in `data/registries/collector-targets.json`.
 - Do not browse external websites during seed ingestion unless a verification phase explicitly asks for it.
 - Do not call APIs unless a later phase explicitly approves the source and purpose.
 - Scraping must be conservative and official-first.

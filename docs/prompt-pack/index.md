@@ -2,6 +2,10 @@
 
 This directory splits the Codex prompt packs into phase files while preserving the original wording as much as possible.
 
+## Precedence
+
+These prompt-pack files are historical implementation prompts. For current agent behavior, root `AGENTS.md`, `CONTEXT.md`, `DESIGN.md`, and the current doctrine files in `docs/` take precedence over older prompt-pack wording.
+
 ## Prompt Pack 1
 
 1. [Global Context](00-global-context.md)
